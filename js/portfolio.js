@@ -141,6 +141,67 @@ function trackYearSelection(group) {
   return align;
 }
 
+// Give each wheel notch a short ease-out. Measure elapsed time, not page position:
+// consecutive notches overlap without restarting the animation or losing distance.
+function setupWheelScroll() {
+  const enabled = matchMedia('(any-pointer: fine) and (prefers-reduced-motion: no-preference)');
+  const duration = 140;
+  const ticks = [];
+  let frameId = 0;
+  let nativeUntil = 0;
+
+  function stop() {
+    cancelAnimationFrame(frameId);
+    frameId = 0;
+    ticks.length = 0;
+  }
+
+  function step(now) {
+    let delta = 0;
+    for (const tick of ticks) {
+      const progress = Math.min(1, Math.max(0, now - tick.start) / duration);
+      const position = Math.round(tick.distance * (1 - (1 - progress) ** 3));
+      delta += position - tick.applied;
+      tick.applied = position;
+    }
+    while (ticks.length && now - ticks[0].start >= duration) ticks.shift();
+    if (delta) window.scrollBy({top:delta, behavior:'instant'});
+    frameId = ticks.length ? requestAnimationFrame(step) : 0;
+  }
+
+  function wheel(e) {
+    if (e.defaultPrevented || !e.cancelable || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey ||
+        e.deltaMode === WheelEvent.DOM_DELTA_PAGE || dialog.open ||
+        e.target.closest?.('.mast nav.open, #language-options, input, textarea, select, [contenteditable]')) {
+      return stop();
+    }
+    const now = performance.now();
+    const lines = e.deltaMode === WheelEvent.DOM_DELTA_LINE;
+    // Trackpads share the wheel API. Leave continuous gestures and their momentum alone.
+    const continuous = !lines && (Math.abs(e.deltaY) < 24 || !Number.isInteger(e.deltaY));
+    if (now < nativeUntil || e.deltaX || !e.deltaY || continuous) {
+      nativeUntil = now + 180;
+      return stop();
+    }
+    e.preventDefault();
+    const distance = lines ? e.deltaY * 16 : e.deltaY;
+    if (ticks.length && ticks[0].distance * distance < 0) stop();
+    ticks.push({start:now, distance, applied:0});
+    if (!frameId) frameId = requestAnimationFrame(step);
+  }
+
+  function sync() {
+    stop();
+    document.removeEventListener('wheel', wheel);
+    if (enabled.matches) document.addEventListener('wheel', wheel, {passive:false});
+  }
+  enabled.addEventListener('change', sync);
+  sync();
+  for (const type of ['pointerdown','touchstart','keydown','popstate','pagehide','blur']) {
+    window.addEventListener(type, stop, {passive:true});
+  }
+}
+
 function setupNavigation() {
   const links = [...navigation.children];
   const sections = links.map(link => $(link.hash));
@@ -182,7 +243,7 @@ function setupNavigation() {
     highlight();
   }, {threshold:.98}).observe($('.colophon'));
 
-  // Only time explicit section jumps. Wheel, trackpad and touch always scroll natively.
+  // Any new input interrupts a section jump, including a single wheel notch.
   let jump;
   document.addEventListener('click', e => {
     const link = e.target.closest('#navigation a, .brand, .continue, .about-copy .textlink, .up');
@@ -722,6 +783,7 @@ $('.copy-link').onclick = async () => {
   }, 2400);
 };
 setupLanguage();
+setupWheelScroll();
 if (mediaPage) {
   mast.classList.add('solid');
   import('./media.js');

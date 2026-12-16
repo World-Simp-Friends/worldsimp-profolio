@@ -100,7 +100,7 @@ Không nhuộm xanh toàn bộ portfolio. Khi mở một dự án, giữ nguyên
 
 ### Chuyển động và tương tác
 
-- **Cuộn trang** theo thao tác chuột, bàn di và cảm ứng của người xem. Khi chọn một mục trên trang, thời gian chuyển phụ thuộc vào khoảng cách và tối đa là 600 ms. Chạm, cuộn hoặc nhấn phím để ngắt ngay. Khi bật giảm chuyển động, trang đến thẳng mục đã chọn.
+- **Cuộn trang** giảm tốc nhẹ trong 140 ms cho mỗi nấc con lăn. Lăn liên tiếp cộng dồn quãng đường, đảo chiều thì ngắt đà cũ. Các chuyển động nhỏ, liên tục của bàn di và thao tác cảm ứng dùng cách cuộn của trình duyệt. Chuyển mục mất tối đa 600 ms và có thể ngắt ngay. Chế độ giảm chuyển động tắt cả hai hiệu ứng.
 - **Ảnh bìa** hiện ngay. Hai dòng tên team lần lượt đi vào khung, cách nhau 85 ms. Khi cuộn, bìa lùi nhẹ và ảnh chân dung ở About về vị trí trên ảnh sảnh rạp. Dừng cuộn thì ảnh dừng.
 - **Điều hướng** dùng chữ màu xanh để đánh dấu mục đang đọc. Trong Works, gạch xanh di chuyển theo năm đang chọn. Khi đổi năm, những sự kiện còn trên màn hình di chuyển đến chỗ mới. Người xem có thể chọn tiếp ngay khi lưới đang xếp lại.
 - **Chi tiết sự kiện** dùng chính ảnh vừa chọn để nối lưới với popup. Khi đóng, ảnh thu về card của sự kiện đang xem nếu card còn trong màn hình. Nếu người xem vào bằng link trực tiếp, đã cuộn qua ảnh hoặc trình duyệt thiếu View Transitions, popup chuyển bằng độ mờ.
