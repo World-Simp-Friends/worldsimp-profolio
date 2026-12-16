@@ -141,64 +141,61 @@ function trackYearSelection(group) {
   return align;
 }
 
-// Give each wheel notch a short ease-out. Measure elapsed time, not page position:
-// consecutive notches overlap without restarting the animation or losing distance.
+// Classify only the start of each gesture. Switching to native mid-gesture
+// would throw away the remaining distance when the last delta is small.
 function setupWheelScroll() {
-  const enabled = matchMedia('(any-pointer: fine) and (prefers-reduced-motion: no-preference)');
-  const duration = 140;
-  const ticks = [];
-  let frameId = 0;
-  let nativeUntil = 0;
+  const enabled = matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)');
+  let engine, smooth;
+  let last = -Infinity;
 
-  function stop() {
-    cancelAnimationFrame(frameId);
-    frameId = 0;
-    ticks.length = 0;
+  function interrupt() {
+    last = -Infinity;
+    if (engine?.isScrolling === 'smooth') engine.reset();
   }
 
-  function step(now) {
-    let delta = 0;
-    for (const tick of ticks) {
-      const progress = Math.min(1, Math.max(0, now - tick.start) / duration);
-      const position = Math.round(tick.distance * (1 - (1 - progress) ** 3));
-      delta += position - tick.applied;
-      tick.applied = position;
+  function wheel({event, deltaX, deltaY}) {
+    if (event.type !== 'wheel') return false;
+    if (!event.cancelable || event.defaultPrevented || event.ctrlKey || event.metaKey ||
+        event.altKey || event.shiftKey || event.deltaMode === WheelEvent.DOM_DELTA_PAGE ||
+        dialog.open || event.target.closest?.('.mast nav.open, #language-options, input, textarea, select, [contenteditable]')) {
+      interrupt();
+      return false;
     }
-    while (ticks.length && now - ticks[0].start >= duration) ticks.shift();
-    if (delta) window.scrollBy({top:delta, behavior:'instant'});
-    frameId = ticks.length ? requestAnimationFrame(step) : 0;
+
+    // Trackpads and mice share the wheel API. Prefer native scrolling for
+    // gestures starting with fine, fractional or two-axis movement.
+    if (event.timeStamp - last > 180) {
+      smooth = !deltaX && (event.deltaMode === WheelEvent.DOM_DELTA_LINE ||
+        (Math.abs(deltaY) >= 24 && Number.isInteger(deltaY)));
+    }
+    last = event.timeStamp;
+    if (!smooth || !deltaY || deltaX) return false;
+    if (engine.isScrolling === 'smooth' && (engine.targetScroll - engine.animatedScroll) * deltaY < 0) {
+      engine.reset();
+    }
+    return true;
   }
 
-  function wheel(e) {
-    if (e.defaultPrevented || !e.cancelable || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey ||
-        e.deltaMode === WheelEvent.DOM_DELTA_PAGE || dialog.open ||
-        e.target.closest?.('.mast nav.open, #language-options, input, textarea, select, [contenteditable]')) {
-      return stop();
-    }
-    const now = performance.now();
-    const lines = e.deltaMode === WheelEvent.DOM_DELTA_LINE;
-    // Trackpads share the wheel API. Leave continuous gestures and their momentum alone.
-    const continuous = !lines && (Math.abs(e.deltaY) < 24 || !Number.isInteger(e.deltaY));
-    if (now < nativeUntil || e.deltaX || !e.deltaY || continuous) {
-      nativeUntil = now + 180;
-      return stop();
-    }
-    e.preventDefault();
-    const distance = lines ? e.deltaY * 16 : e.deltaY;
-    if (ticks.length && ticks[0].distance * distance < 0) stop();
-    ticks.push({start:now, distance, applied:0});
-    if (!frameId) frameId = requestAnimationFrame(step);
+  async function sync() {
+    interrupt();
+    engine?.destroy();
+    engine = null;
+    if (!enabled.matches) return;
+    const module = await import('./vendor/lenis/lenis-1.3.31.js').catch(() => null);
+    if (!module || !enabled.matches || engine) return;
+    const Lenis = module.default;
+    engine = new Lenis({
+      autoRaf:true,
+      duration:.1,
+      easing:t => 1 - (1 - t) ** 3,
+      virtualScroll:wheel
+    });
   }
 
-  function sync() {
-    stop();
-    document.removeEventListener('wheel', wheel);
-    if (enabled.matches) document.addEventListener('wheel', wheel, {passive:false});
-  }
   enabled.addEventListener('change', sync);
   sync();
   for (const type of ['pointerdown','touchstart','keydown','popstate','pagehide','blur']) {
-    window.addEventListener(type, stop, {passive:true});
+    window.addEventListener(type, interrupt, {passive:true});
   }
 }
 
@@ -314,6 +311,13 @@ function setupWorks() {
   const cards = events.map(work => {
     const card = template.content.firstElementChild.cloneNode(true);
     card.href = workURL(work);
+    // Scrolling past a stationary cursor also fires :hover. Only respond to a real move.
+    card.addEventListener('pointermove', e => {
+      if (e.pointerType === 'mouse' && (e.movementX || e.movementY) && !card.classList.contains('pointed')) {
+        card.classList.add('pointed');
+      }
+    });
+    card.addEventListener('pointerleave', () => card.classList.remove('pointed'));
     const image = card.querySelector('img');
     if (!work.useOriginal) {
       image.sizes = 'auto, (max-width:600px) 88vw, (max-width:1000px) 44vw, (max-width:1100px) 29vw, min(27vw, 465px)';
@@ -338,17 +342,6 @@ function setupWorks() {
     };
   }
 
-  // Only introduce rows arriving at the bottom. A direct link or fast jump is ready immediately.
-  const reveal = new IntersectionObserver(entries => {
-    let column = 0;
-    for (const {target:card, isIntersecting, boundingClientRect:box} of entries) {
-      if (!isIntersecting || !box.width) continue;
-      reveal.unobserve(card);
-      if (motion.matches || box.top < innerHeight * .82 || card.matches(':focus-within')) continue;
-      move(card, {opacity:.3,transform:'translateY(16px)'}, column++ * 38);
-    }
-  });
-  cards.forEach(({card}) => reveal.observe(card));
   grid.addEventListener('focusin', e => running.get(e.target.closest('.event'))?.finish());
 
   const mobile = matchMedia('(max-width:760px)');
@@ -415,7 +408,6 @@ function setupWorks() {
     cards.forEach(({card}, index) => {
       const before = previous[index], after = current[index];
       if (!after.width || after.bottom < 0 || after.top > innerHeight) return;
-      reveal.unobserve(card);
       if (before.width && before.top < innerHeight && before.bottom > 0) {
         const dx = before.left - after.left, dy = before.top - after.top;
         if (dx || dy) move(card, {transform:'translate(' + dx + 'px,' + dy + 'px)'});

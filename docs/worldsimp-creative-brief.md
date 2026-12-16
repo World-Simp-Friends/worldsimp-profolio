@@ -100,9 +100,10 @@ Không nhuộm xanh toàn bộ portfolio. Khi mở một dự án, giữ nguyên
 
 ### Chuyển động và tương tác
 
-- **Cuộn trang** giảm tốc nhẹ trong 140 ms cho mỗi nấc con lăn. Lăn liên tiếp cộng dồn quãng đường, đảo chiều thì ngắt đà cũ. Các chuyển động nhỏ, liên tục của bàn di và thao tác cảm ứng dùng cách cuộn của trình duyệt. Chuyển mục mất tối đa 600 ms và có thể ngắt ngay. Chế độ giảm chuyển động tắt cả hai hiệu ứng.
+- **Cuộn trang** dùng [Lenis](https://github.com/darkroomengineering/lenis) với thời gian giảm tốc 100 ms cho con lăn. Lăn liên tiếp cộng dồn quãng đường, đảo chiều thì ngắt đà cũ. Trang dùng cách cuộn của trình duyệt cho cảm ứng, popup và các chuỗi cuộn bắt đầu bằng chuyển động nhỏ hoặc chéo. Chuyển mục mất tối đa 600 ms và có thể ngắt ngay. Chế độ giảm chuyển động tắt cả hai hiệu ứng.
 - **Ảnh bìa** hiện ngay. Hai dòng tên team lần lượt đi vào khung, cách nhau 85 ms. Khi cuộn, bìa lùi nhẹ và ảnh chân dung ở About về vị trí trên ảnh sảnh rạp. Dừng cuộn thì ảnh dừng.
 - **Điều hướng** dùng chữ màu xanh để đánh dấu mục đang đọc. Trong Works, gạch xanh di chuyển theo năm đang chọn. Khi đổi năm, những sự kiện còn trên màn hình di chuyển đến chỗ mới. Người xem có thể chọn tiếp ngay khi lưới đang xếp lại.
+- **Card sự kiện** hiện dần theo phần card đi vào màn hình trên các trình duyệt hỗ trợ View Timeline. Ảnh chỉ phóng nhẹ khi người xem rê chuột vào card. Khi cuộn dưới con trỏ đứng yên, các ảnh giữ nguyên kích thước.
 - **Chi tiết sự kiện** dùng chính ảnh vừa chọn để nối lưới với popup. Khi đóng, ảnh thu về card của sự kiện đang xem nếu card còn trong màn hình. Nếu người xem vào bằng link trực tiếp, đã cuộn qua ảnh hoặc trình duyệt thiếu View Transitions, popup chuyển bằng độ mờ.
 - **Xem ảnh** bằng phím mũi tên, nút trước và sau hoặc vuốt ngang. Vuốt ngắn để nhìn sang ảnh bên cạnh rồi thả tay để quay lại. Khi ảnh phóng to rộng hơn màn hình, kéo ngang để xem phần còn khuất. Escape lần đầu thu nhỏ ảnh, lần tiếp theo đóng popup.
 - **Partners** chỉ chạy dải logo khi người xem đến mục này. Rê chuột lên dải logo để dừng đọc. Khi hệ điều hành bật giảm chuyển động, người xem có thể tự cuộn dải logo, đổi mục, chọn năm và mở ảnh ngay lập tức.
