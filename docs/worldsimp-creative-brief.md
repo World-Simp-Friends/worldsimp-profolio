@@ -52,6 +52,7 @@ Works giữ nguyên cả 15 ảnh sự kiện trên web cũ, kể cả ảnh nh�
 ### Ghi chú tư liệu
 
 - [Dữ liệu sự kiện](../js/events.js) giữ nguyên tên và ảnh của từng dự án từ [danh sách cũ](../js/pages/home.js). Card, popup và liên kết chuyển sự kiện dùng chung tên đầy đủ, giữ cả cách viết hoa và dấu câu.
+- Sau khi thêm hoặc thay ảnh sự kiện trong `assets/imgs/`, chạy `node scripts/previews.mjs` với `cwebp` của libwebp để tạo lại [ảnh xem trước](../assets/previews/). Đưa cả hai cỡ 480 và 960 px lên cùng bản cập nhật. Dùng `useOriginal` cho ảnh đã tải ở bìa hoặc ảnh gốc nhỏ. Khi mở popup, người xem thấy ảnh trên card trong lúc trình duyệt tải ảnh gốc.
 - Ba thư mục Drive cho [Ollie & Shiori](https://drive.google.com/drive/folders/1MhPky8YSW-ffNP3oIUs3_upoV9fOC1MH), [Fantasia 2025](https://drive.google.com/drive/folders/14N3IJjL7Hx2ld_O2p4v-Uepr8ZDKMFVc) và [Together, We Simp](https://drive.google.com/drive/folders/1aZpmqqve2Lh8cbRFm1iKFSSEUegZ01tX) trả về HTTP 404 khi kiểm tra công khai ngày 16.12.2026. Các popup dùng album Facebook cùng sự kiện.
 - Thập Niên Hẹn Ước giữ ngày 07.06.2026 theo portfolio và [suất TP.HCM](https://buy.worldsimp.com/events/hcm-lop-hoc-am-sat-thap-nien-hen-uoc-ngay-tro-ve). [Trang vé Hà Nội](https://buy.worldsimp.com/events/hn-lop-hoc-am-sat-thap-nien-hen-uoc-ngay-tro-ve) ghi 31.07.2026 lúc 00 giờ. Cần đối chiếu trước khi ghi riêng ngày cho từng địa điểm.
 - Kho video dùng Hygraph vẫn mở tại `/works` và `/video/:slug` trên máy chủ có cấu hình trả về `index.html` cho đường dẫn của ứng dụng. Dữ liệu sự kiện trên trang chính độc lập với kho này.
@@ -99,6 +100,7 @@ Không nhuộm xanh toàn bộ portfolio. Khi mở một dự án, giữ nguyên
 
 ### Chuyển động và tương tác
 
+- **Cuộn trang** theo thao tác chuột, bàn di và cảm ứng của người xem. Khi chọn một mục trên trang, thời gian chuyển phụ thuộc vào khoảng cách và tối đa là 600 ms. Chạm, cuộn hoặc nhấn phím để ngắt ngay. Khi bật giảm chuyển động, trang đến thẳng mục đã chọn.
 - **Ảnh bìa** hiện ngay. Hai dòng tên team lần lượt đi vào khung, cách nhau 85 ms. Khi cuộn, bìa lùi nhẹ và ảnh chân dung ở About về vị trí trên ảnh sảnh rạp. Dừng cuộn thì ảnh dừng.
 - **Điều hướng** dùng chữ màu xanh để đánh dấu mục đang đọc. Trong Works, gạch xanh di chuyển theo năm đang chọn. Khi đổi năm, những sự kiện còn trên màn hình di chuyển đến chỗ mới. Người xem có thể chọn tiếp ngay khi lưới đang xếp lại.
 - **Chi tiết sự kiện** dùng chính ảnh vừa chọn để nối lưới với popup. Khi đóng, ảnh thu về card của sự kiện đang xem nếu card còn trong màn hình. Nếu người xem vào bằng link trực tiếp, đã cuộn qua ảnh hoặc trình duyệt thiếu View Transitions, popup chuyển bằng độ mờ.

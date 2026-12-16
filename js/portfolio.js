@@ -181,6 +181,44 @@ function setupNavigation() {
     atEnd = entry.intersectionRatio >= .98;
     highlight();
   }, {threshold:.98}).observe($('.colophon'));
+
+  // Only time explicit section jumps. Wheel, trackpad and touch always scroll natively.
+  let jump;
+  document.addEventListener('click', e => {
+    const link = e.target.closest('#navigation a, .brand, .continue, .about-copy .textlink, .up');
+    if (!link || motion.matches || e.defaultPrevented || e.button !== 0 ||
+        e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) return;
+    e.preventDefault();
+    jump?.abort();
+    const from = window.scrollY;
+    const top = from + target.getBoundingClientRect().top - mast.offsetHeight;
+    const end = Math.max(0, Math.min(top, document.documentElement.scrollHeight - innerHeight));
+    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    const distance = end - from;
+    const duration = Math.min(600, 210 + 155 * Math.sqrt(Math.abs(distance) / innerHeight));
+    const controller = new AbortController();
+    jump = controller;
+    const stop = () => controller.abort();
+    for (const type of ['wheel','touchstart','pointerdown','keydown','popstate','pagehide']) {
+      window.addEventListener(type, stop, {passive:true, signal:controller.signal});
+    }
+    motion.addEventListener('change', stop, {signal:controller.signal});
+    const start = performance.now();
+    function step(now) {
+      if (controller.signal.aborted) return;
+      const progress = Math.abs(distance) < 2 ? 1 : Math.min(1, Math.max(0, now - start) / duration);
+      const eased = progress * progress * (3 - 2 * progress);
+      window.scrollTo({top:from + distance * eased, behavior:'instant'});
+      if (progress < 1) return requestAnimationFrame(step);
+      stop();
+      highlight();
+      target.setAttribute('tabindex', '-1');
+      target.focus({preventScroll:true});
+    }
+    requestAnimationFrame(step);
+  });
 }
 
 function setMenu(open) {
@@ -202,6 +240,12 @@ mast.addEventListener('focusout', event => {
   if (event.relatedTarget && !mast.contains(event.relatedTarget)) setMenu(false);
 });
 
+// The event grid and the small previews never need to decode camera-size files.
+function previewURL(work, width) {
+  if (work.useOriginal) return work.photo;
+  return work.photo.replace('assets/imgs/', 'assets/previews/' + width + '/');
+}
+
 function setupWorks() {
   const grid = $('#event-list');
   const template = $('#event-card');
@@ -209,7 +253,13 @@ function setupWorks() {
   const cards = events.map(work => {
     const card = template.content.firstElementChild.cloneNode(true);
     card.href = workURL(work);
-    card.querySelector('img').src = work.photo;
+    const image = card.querySelector('img');
+    if (!work.useOriginal) {
+      image.sizes = 'auto, (max-width:600px) 88vw, (max-width:1000px) 44vw, (max-width:1100px) 29vw, min(27vw, 465px)';
+      image.srcset = previewURL(work, 480) + ' 480w, ' + previewURL(work, 960) + ' 960w';
+      image.onerror = () => { image.removeAttribute('srcset'); image.onerror = null; };
+    }
+    image.src = work.photo;
     const year = work.date.slice(-4);
     card.querySelector('h3 span').textContent = work.title;
     grid.append(card);
@@ -266,9 +316,14 @@ function setupWorks() {
     more.hidden = !remaining.length;
     if (more.hidden) return;
     translateMore();
-    $('.more-photos').replaceChildren(...remaining.slice(0, 3).map(({card}) =>
-      card.querySelector('img').cloneNode()
-    ));
+    $('.more-photos').replaceChildren(...remaining.slice(0, 3).map(({work}) => {
+      const image = new Image();
+      image.alt = '';
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      image.src = previewURL(work, 480);
+      return image;
+    }));
   }
 
   more.addEventListener('click', () => {
@@ -479,7 +534,7 @@ dialog.addEventListener('keydown', e => {
 function setNeighbor(link, work) {
   link.href = workURL(work);
   link.querySelector('strong').textContent = work.title;
-  link.querySelector('img').src = work.photo;
+  link.querySelector('img').src = previewURL(work, 480);
 }
 
 function showSequence(work) {
@@ -510,18 +565,34 @@ function showBrief(work) {
 }
 
 let resetCopy;
+// Keep the already decoded preview visible during the view transition, even on slow links.
+function showPhoto(work, preview) {
+  picture.alt = work.title;
+  if (!preview?.complete || !preview.naturalWidth || work.useOriginal) {
+    picture.src = work.photo;
+    return;
+  }
+  picture.src = preview.currentSrc;
+  const full = new Image();
+  full.src = work.photo;
+  full.decode().then(() => {
+    if (dialog.open && dialog.dataset.work === workURL(work)) picture.src = full.src;
+  }).catch(() => { /* Keep the preview if the original is unavailable. */ });
+}
+
 function displayProject(work, direction) {
   const switching = dialog.open;
+  const source = direction ? neighbor(direction).querySelector('img') :
+    $('.event[href="' + workURL(work) + '"] img');
   const progress = drag?.progress || 0;
   const previous = switching && direction && !motion.matches && picture.complete
     ? picture.cloneNode() : null;
   resetSlide();
   dialog.dataset.work = workURL(work);
   document.title = work.title + ' — ' + baseTitle;
+  showPhoto(work, source);
   showSequence(work);
   showBrief(work);
-  picture.src = work.photo;
-  picture.alt = work.title;
   $('.copy-link').classList.remove('copied');
   $('.copy-link span').textContent = t('copy');
   clearTimeout(resetCopy);
@@ -658,6 +729,14 @@ if (mediaPage) {
   setupWorks();
   setupNavigation();
   setupPartners();
-  window.addEventListener('popstate', () => route());
+  window.addEventListener('popstate', () => {
+    // The list stayed in place behind the dialog. Don't reapply the initial #works
+    // position on Back, but keep normal restoration for all other history entries.
+    if (dialog.open && !location.hash.startsWith('#work/') && history.scrollRestoration === 'auto') {
+      history.scrollRestoration = 'manual';
+      requestAnimationFrame(() => { history.scrollRestoration = 'auto'; });
+    }
+    route();
+  });
   route();
 }

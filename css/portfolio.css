@@ -79,10 +79,10 @@ h1 em {font:italic 400 1.15em/.74 Instrument,Georgia,serif;letter-spacing:-.03em
   @media(prefers-reduced-motion:no-preference) {
     .opening {view-timeline-name:--cover}
     .opening > img {animation:cover-exit linear both;animation-timeline:--cover;animation-range:exit}
-    @keyframes cover-exit {to {transform:translateY(14%)}}
+    @keyframes cover-exit {to {transform:translateY(8%)}}
     .about-frame {view-timeline-name:--about}
     .close-up {animation:place-print linear both;animation-timeline:--about;animation-range:entry 20% entry 95%}
-    @keyframes place-print {from {transform:translateY(16%)}}
+    @keyframes place-print {from {transform:translateY(9%)}}
   }
 }
 .continue {
@@ -214,9 +214,10 @@ h2 em,.colophon em {
 .email svg {width:.8em;height:.8em;stroke-width:1.5}
 .event:focus-visible svg,.email:hover svg {transform:translate(3px,-3px)}
 @media(hover:hover) and (pointer:fine) {
-  .event:hover h3 {color:var(--blue)}
-  .event:hover svg {transform:translate(3px,-3px)}
-  .event:hover .banner img {transform:scale(1.04)}
+  /* Let fast scrolling pass under the pointer without triggering a series of zooms. */
+  .event:hover h3 {color:var(--blue);transition:color .14s .14s}
+  .event:hover svg {transform:translate(3px,-3px);transition-delay:.14s}
+  .event:hover .banner img {transform:scale(1.035);transition-delay:.14s}
 }
 @media(prefers-reduced-motion:reduce) {
   .event:hover .banner img {transform:none}
