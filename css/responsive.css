@@ -42,6 +42,14 @@
 }
 
 
+/* 76rem – 88.75rem: three-up grid squeezes each card to ~300px of title
+   width, which is narrower than at 1024px — the 2.2rem size breaks longest. */
+@media (min-width: 76rem) and (max-width: 88.7499rem) {
+    .project__name {
+        font-size: 2rem;
+    }
+}
+
 @media (min-width: 88.75rem) {
     .about__wrapper {
         max-width: 1440px;
@@ -164,6 +172,12 @@
 }
 
 @media (min-width: 45rem) and (max-width: 76rem) {
+    /* Three-up grid at these widths leaves ~300px per title; at 2.2rem the
+       longer names break to four lines with a single word stranded. */
+    .project__name {
+        font-size: 2rem;
+    }
+
     .about__wrapper {
         flex-direction: column-reverse;
         align-items: center;

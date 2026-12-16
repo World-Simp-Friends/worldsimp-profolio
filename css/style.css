@@ -1163,28 +1163,44 @@
         flex-direction: column;
         gap: 16px;
         flex: 1;
-        justify-content: space-between;
     }
 
+    /* One pill per row. Chips wrap their label onto a second line at some card
+       widths ("Madoka Magica", "Assassination Classroom") which makes the badge
+       block 84px on some cards and 38px on others; stacking keeps it constant,
+       so every title in a row starts on the same baseline. */
     .project__card__badges {
         display: flex;
-        align-items: center;
-        gap: 8px;
-        flex-wrap: wrap;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
     }
 
     .project__type,
     .project__category {
+        /* Height is driven by --chip-lh, not by font-size, so a label that has
+           to shrink to fit keeps the same pill height as its neighbours and
+           the titles below stay on one line. */
+        --chip-lh: 1.96rem;
+        max-width: 100%;
         padding: 4px 16px 2px;
         font-size: 1.4rem;
         border-radius: 100vmax;
         font-weight: 700;
         letter-spacing: 0.05em;
-        line-height: 1.4;
+        line-height: var(--chip-lh);
         text-transform: uppercase;
         box-shadow: 2px 2px 0px rgba(64, 145, 255, 0.2);
-        white-space: normal;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
         text-align: center;
+    }
+
+    .project__category.project__category--long {
+        font-size: 1.5rem;
+        letter-spacing: 0.02em;
+        padding-inline: 12px;
     }
 
     .project__type {
@@ -1197,13 +1213,6 @@
         color: var(--primary-color);
         border: 2px solid var(--primary-color);
         background-color: transparent;
-    }
-
-    .project__category.project__category--long {
-        padding-inline: 8px;
-        padding-block: 6px 4px;
-        font-size: clamp(1rem, 1.1vw, 1.7rem);
-        white-space: nowrap;
     }
 
     /* VIEW MORE BUTTON */
@@ -1264,6 +1273,7 @@
         display: flex;
         flex-direction: column;
         gap: 8px;
+        flex: 1;
     }
 
     .project__name {
@@ -1272,9 +1282,12 @@
         font-weight: 700;
         color: var(--primary-color);
         letter-spacing: 0.02em;
-        line-height: 1.3;
+        line-height: 1.25;
         margin: 0;
         transition: color 0.3s ease;
+        /* Titles break to 2-3 lines in a 3-up grid; balancing stops a single
+           trailing word from sitting alone on the last line. */
+        text-wrap: balance;
     }
 
     .project__date {
@@ -1284,6 +1297,7 @@
         display: flex;
         align-items: center;
         letter-spacing: 0.02em;
+        margin-top: auto;
     }
 
     .project__card {
@@ -1622,6 +1636,7 @@
         line-height: 1.3;
         word-break: break-word;
         overflow-wrap: break-word;
+        text-wrap: balance;
     }
 
     .partner__card:hover .partner__card__name {
@@ -2285,6 +2300,15 @@
         display: flex;
         gap: 10px;
         flex-wrap: wrap;
+    }
+
+    /* The card pill rules (nowrap + ellipsis) are sized for a 3-up grid; the
+       modal has the full column width, so labels can wrap instead of clip. */
+    .event-modal__badges .project__type,
+    .event-modal__badges .project__category {
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
     }
 
     .event-modal__title {

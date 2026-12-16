@@ -1,5 +1,21 @@
 const projects = [
   {
+    name: 'OFF-FAN SCREENING: Madoka Magica – Walpurgisnacht: Rising',
+    type: 'OFFLINE',
+    category: 'Madoka Magica',
+    date: 'December 12, 2026',
+    img: 'assets/imgs/yen-hoi-ma-nu-2026.webp',
+    desc: 'A simultaneous two-city off-fan screening of Madoka Magica Movie 4 at Lotte Cinema Gò Vấp and BHD Star Phạm Ngọc Thạch, co-organized with Madoka Magica VN Fanpage.',
+    location: 'Ho Chi Minh City - Hanoi',
+    duration: '4 Hours',
+    links: [
+      { label: 'Announcement', url: 'https://www.facebook.com/share/p/1A1aLE3UrM/' },
+      { label: 'HCMC Photos', url: 'https://drive.google.com/drive/folders/12jJw5OetVuN1Ztbwg7ev1Y-Zk-X9GNct' },
+      { label: 'Hanoi Photos', url: 'https://drive.google.com/drive/folders/1vlDGqRu5k7RcUjcVEQKvpW2dOqZuaXoX' },
+      { label: 'Special Recap', url: 'https://buy.worldsimp.com/events/yen-hoi-ma-nu-tphcm-2026' }
+    ]
+  },
+  {
     name: "Fan Screening BanG Dream! It's MyGO!!!!! Movie | Part 2",
     type: 'OFFLINE',
     category: 'BanG Dream!',
@@ -475,6 +491,15 @@ export default async function home() {
                     </div>
                     <div class="partner__card__info">
                         <h3 class="partner__card__name">FANTASIA</h3>
+                    </div>
+                </a>
+
+                <a href="https://www.youtube.com/channel/UC2VxkfMItkdPH4LGRtraHsA" target="_blank" rel="noopener noreferrer" class="partner__card fade-in-up">
+                    <div class="partner__card__img">
+                        <img src="assets/imgs/suwako-nao.webp" alt="Sứa Có Não" loading="lazy" decoding="async" width="200" height="200">
+                    </div>
+                    <div class="partner__card__info">
+                        <h3 class="partner__card__name">SỨA CÓ NÃO</h3>
                     </div>
                 </a>
             </div>
