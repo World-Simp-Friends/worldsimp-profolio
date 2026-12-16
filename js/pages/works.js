@@ -5,7 +5,7 @@ export default async function () {
 
   const renderVideos = (videoArray) =>
     videoArray.length === 0
-      ? `<p class="no-videos" style="font-size:2.4rem">There is nothing here!</p>`
+      ? `<p class="no-videos" data-i18n="noVideos" style="font-size:2.4rem">There is nothing here!</p>`
       : videoArray
           .map(
             (video) => `
@@ -14,7 +14,7 @@ export default async function () {
           <p class="work__class">${video.category.visibility}</p>
           <p class="work__genre">${video.category.name}</p>
         </div>
-        <a href="/video/${video.slug}" data-route="video" data-slug="${video.slug}" class="work__link">
+        <a href="/video/${video.slug}?lang=${i18n.locale}" data-route="video" data-slug="${video.slug}" class="work__link">
           <div class="work__link__wrapper">
             <img loading="lazy" src="${video.thumbnail.url}" alt="${video.title}" class="work__link__image">
             <div class="work__link__title">
@@ -27,24 +27,24 @@ export default async function () {
 
   const html = `
     <section class="works">
-      <h1 class="title">WORKS</h1>
-      <h2 class="desc">Click on the thumbnail for more details</h2>
+      <h1 class="title" data-i18n="videos">WORKS</h1>
+      <h2 class="desc" data-i18n="videoHint">Click on the thumbnail for more details</h2>
 
       <div class="works__genre">
         <div class="works__genre__button">
-          <button translate="no" class="active">All</button>
+          <button data-i18n="all" data-category="all" class="active">All</button>
         </div>
         <div class="works__genre__button">
-          <button translate="no">Motion Graphics</button>
+          <button data-i18n="Motion Graphics" data-category="Motion Graphics">Motion Graphics</button>
         </div>
         <div class="works__genre__button">
-          <button translate="no">MusicVideos//MVs</button>
+          <button data-i18n="MusicVideos//MVs" data-category="MusicVideos//MVs">MusicVideos//MVs</button>
         </div>
         <div class="works__genre__button">
-          <button translate="no">Graphics Design</button>
+          <button data-i18n="Graphics Design" data-category="Graphics Design">Graphics Design</button>
         </div>
         <div class="works__genre__button">
-          <button translate="no">Debut//Trailer</button>
+          <button data-i18n="Debut//Trailer" data-category="Debut//Trailer">Debut//Trailer</button>
         </div>
       </div>
 
@@ -61,6 +61,7 @@ export default async function () {
 
     const updateWrapper = (videoList) => {
       wrapper.innerHTML = renderVideos(videoList);
+      i18n.apply(wrapper);
     };
 
     buttons.forEach((button) => {
@@ -69,7 +70,7 @@ export default async function () {
         buttons.forEach((btn) => btn.classList.remove("active"));
         button.classList.add("active");
 
-        const category = button.textContent.trim().toLowerCase();
+        const category = button.dataset.category.toLowerCase();
 
     
         if (category === "all") {

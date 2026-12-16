@@ -1,394 +1,292 @@
-<!DOCTYPE html>
-<html lang="en">
-
+<!doctype html>
+<html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- SEO & GEO (Generative Engine Optimization) -->
-    <title>WS&F — World Simp & Friends | Premier VTuber & Hololive Community Events</title>
-    <meta name="description"
-        content="World Simp & Friends (WS&F) — A pioneering community organizing Hololive, VTuber, Anime, and pop culture offline events. Connecting fans, sharing passions, and creating unforgettable experiences.">
-    <meta name="keywords"
-        content="World Simp Friends, WS&F, Hololive community, VTuber offline, VTuber events, fandom conventions, anime gatherings, pop culture event, Hololive fans">
-    <meta name="author" content="World Simp & Friends">
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-    <meta name="revised" content="2026-12-16">
-    <link rel="canonical" href="https://worldsimp.com/">
-
-    <!-- Open Graph / Meta Social -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://worldsimp.com/">
-    <meta property="og:title" content="WS&F — World Simp & Friends | Premier VTuber Offline Events">
-    <meta property="og:site_name" content="World Simp & Friends">
-    <meta property="og:description"
-        content="The biggest VTuber event community organizer. Connect your passion and blaze through unforgettable offline gatherings.">
-    <!-- MUST be Absolute URL for correct OG Scraping -->
-    <meta property="og:image" content="https://worldsimp.com/assets/imgs/metadata.webp">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="675">
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://worldsimp.com/">
-    <meta name="twitter:title" content="WS&F — World Simp & Friends">
-    <meta name="twitter:description"
-        content="The biggest VTuber event community organizer. Connect your passion and blaze through unforgettable offline gatherings.">
-    <meta name="twitter:image" content="https://worldsimp.com/assets/imgs/metadata.webp">
-
-    <!-- Preload Critical Assets -->
-    <link rel="preload" href="/assets/fonts/KHInterferenceTRIAL-Regular.ttf" as="font" type="font/ttf" crossorigin>
-    <link rel="preload" href="/assets/imgs/hero.webp" as="image" fetchpriority="high">
-    <link rel="preload" href="/assets/imgs/logo.webp" as="image">
-
-
-    <!-- Styles -->
-    <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/responsive.css">
-
-    <!-- Favicon -->
-    <link rel="apple-touch-icon" sizes="180x180" href="/assets/imgs/favicon/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/imgs/favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/assets/imgs/favicon/favicon-16x16.png">
-    <link rel="icon" type="image/x-icon" href="/assets/imgs/favicon/favicon.ico">
-    <link rel="manifest" href="/assets/imgs/favicon/site.webmanifest">
-    <meta name="theme-color" content="#4091FF">
-
-    <!-- JSON-LD Schema (E-E-A-T & Google Knowledge Graph) -->
-    <script type="application/ld+json">
-    [
-      {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "World Simp & Friends",
-        "alternateName": ["WS&F", "World Simp Friends"],
-        "url": "https://worldsimp.com",
-        "logo": "https://worldsimp.com/assets/imgs/worldsimp.webp",
-        "image": "https://worldsimp.com/assets/imgs/metadata.webp",
-        "description": "World Simp & Friends (WS&F) is a premier community organizing offline events for Hololive, VTubers, Anime, and pop culture fans.",
-        "email": "admin@worldsimp.com",
-        "contactPoint": {
-          "@type": "ContactPoint",
-          "email": "admin@worldsimp.com",
-          "contactType": "customer support"
-        },
-        "sameAs": [
-          "https://www.facebook.com/worldsimp",
-          "https://www.youtube.com/@WorldLotHo",
-          "https://www.tiktok.com/@worldlotho",
-          "https://x.com/wlh_holofanvn",
-          "https://discord.gg/vA3BaeHkGg"
-        ]
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "World Simp & Friends",
-        "url": "https://worldsimp.com",
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": "https://worldsimp.com/search?q={search_term_string}",
-          "query-input": "required name=search_term_string"
-        }
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "World Simp & Friends (WS&F) là gì?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "World Simp & Friends (WS&F) là một cộng đồng tiên phong chuyên tổ chức các sự kiện offline cho người hâm mộ Hololive, VTuber, Anime và văn hóa đại chúng tại Việt Nam. Chúng tôi kết nối niềm đam mê và tạo ra những trải nghiệm cộng đồng không thể quên."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "WS&F thường tổ chức các sự kiện ở đâu?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "WS&F thường xuyên tổ chức các buổi offline fan, sự kiện cộng đồng tại các thành phố lớn như Hà Nội, TP. Hồ Chí Minh và Đà Nẵng, thường là tại các hội chợ cosplay lớn hoặc các không gian sự kiện riêng tư."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Làm thế nào để tham gia vào cộng đồng WS&F?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Bạn có thể tham gia vào cộng đồng của chúng tôi thông qua các trang Facebook chính thức, các nhóm cộng đồng trên Facebook (như 'Ở đây chúng tôi simp Holo') hoặc máy chủ Discord chính thức của WS&F."
-            }
-          }
-        ]
-      }
-    ]
-    </script>
-
-    <style>
-        /* CRITICAL CSS FOR LOADER - Prevents FOUC */
-        .global-loader {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: #ffffff;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 999999;
-            transition: opacity 0.8s cubic-bezier(0.65, 0, 0.35, 1), visibility 0.8s;
-            overflow: hidden;
-        }
-
-        .global-loader__bg {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at center, #ffffff 0%, #f0f7ff 100%);
-            z-index: -1;
-        }
-
-        .global-loader__shimmer {
-            position: absolute;
-            top: -100%;
-            left: -100%;
-            width: 300%;
-            height: 300%;
-            background: linear-gradient(45deg,
-                    rgba(64, 145, 255, 0) 0%,
-                    rgba(64, 145, 255, 0.03) 45%,
-                    rgba(64, 145, 255, 0.08) 50%,
-                    rgba(64, 145, 255, 0.03) 55%,
-                    rgba(64, 145, 255, 0) 100%);
-            animation: loaderShimmer 4s infinite linear;
-            pointer-events: none;
-        }
-
-        .global-loader__content {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 24px;
-            position: relative;
-        }
-
-        .global-loader__logo-wrapper {
-            position: relative;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .global-loader__logo {
-            width: 140px;
-            height: 140px;
-            object-fit: contain;
-            filter: drop-shadow(0 0 20px rgba(64, 145, 255, 0.2));
-            animation: loaderFloat 3s infinite ease-in-out;
-            z-index: 2;
-        }
-
-        .global-loader__ring {
-            position: absolute;
-            width: 180px;
-            height: 180px;
-            border-radius: 50%;
-            border: 2px solid rgba(64, 145, 255, 0.1);
-            border-top-color: #4091ff;
-            animation: loaderSpin 2s infinite linear;
-            z-index: 1;
-        }
-
-        @font-face {
-            font-family: 'KH Interference';
-            src: url('/assets/fonts/KHInterferenceTRIAL-Regular.ttf') format('truetype');
-            font-weight: 400;
-            font-style: normal;
-            font-display: swap;
-        }
-
-        @font-face {
-            font-family: 'KH Interference';
-            src: url('/assets/fonts/KHInterferenceTRIAL-Bold.ttf') format('truetype');
-            font-weight: 700;
-            font-style: normal;
-            font-display: swap;
-        }
-
-        .global-loader__text {
-            font-family: "KH Interference", "Russo One", sans-serif;
-            font-size: 1.8rem;
-            color: #4091ff;
-            letter-spacing: 0.3em;
-            text-transform: uppercase;
-            animation: loaderPulseText 2s infinite ease-in-out;
-            margin-top: 10px;
-        }
-
-        @keyframes loaderShimmer {
-            0% {
-                transform: translate(-30%, -30%) rotate(0deg);
-            }
-
-            100% {
-                transform: translate(0, 0) rotate(0deg);
-            }
-        }
-
-        @keyframes loaderFloat {
-
-            0%,
-            100% {
-                transform: translateY(0) scale(1);
-            }
-
-            50% {
-                transform: translateY(-10px) scale(1.02);
-            }
-        }
-
-        @keyframes loaderSpin {
-            0% {
-                transform: rotate(0deg);
-            }
-
-            100% {
-                transform: rotate(360deg);
-            }
-        }
-
-        @keyframes loaderPulseText {
-
-            0%,
-            100% {
-                opacity: 0.5;
-                transform: scale(0.98);
-            }
-
-            50% {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        .global-loader.hidden {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>World Simp &amp; Friends — Sự kiện và dự án của fan anime Việt Nam</title>
+  <meta name="description" content="World Simp &amp; Friends — Tập thể sáng tạo tại Việt Nam. Khám phá các buổi fan screening, dự án cộng đồng, ấn phẩm và các đối tác cùng WS&amp;F.">
+  <script>
+    // Keep inbound links from the previous site on hosts with an SPA fallback.
+    if (/^\/(home|projects)\/?$/.test(location.pathname)) {
+      const anchor = location.hash || (location.pathname.startsWith('/projects') ? '#works' : '');
+      history.replaceState(null, '', '/' + location.search + anchor);
+    }
+    if (/^\/(works|video)(\/|$)/.test(location.pathname)) {
+      document.documentElement.classList.add('media-page');
+      const base = document.createElement('base');
+      base.href = '/';
+      document.head.append(base);
+    }
+  </script>
+  <link rel="canonical" href="https://worldsimp.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="World Simp &amp; Friends — Sự kiện và dự án của fan anime Việt Nam">
+  <meta property="og:description" content="Các dự án, sự kiện và cộng đồng cùng World Simp &amp; Friends tại Việt Nam.">
+  <meta property="og:url" content="https://worldsimp.com/">
+  <meta property="og:image" content="https://worldsimp.com/assets/portfolio/audience.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="apple-touch-icon" href="assets/imgs/favicon/apple-touch-icon.png">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Organization","name":"World Simp & Friends","alternateName":"WS&F","url":"https://worldsimp.com/","logo":"https://worldsimp.com/assets/imgs/worldsimp.webp","email":"contact@worldsimp.com","sameAs":["https://www.facebook.com/worldsimp235","https://github.com/World-Simp-Friends"]}
+  </script>
+  <meta name="theme-color" content="#061027">
+  <link rel="icon" href="assets/imgs/favicon/favicon-32x32.png">
+  <link rel="preload" as="font" crossorigin href="assets/fonts/archivo-latin-standard-normal.woff2" type="font/woff2">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="css/portfolio.css">
+  <script src="js/i18n.js" defer></script>
+  <script src="js/events.js" defer></script>
+  <script src="js/portfolio.js" defer></script>
 </head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
+    <symbol id="out" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M1 12h21M13 3l9 9-9 9"/></symbol>
+    <symbol id="exit" viewBox="0 0 24 24"><path d="m4 4 16 16M20 4 4 20"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="icon-facebook" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></symbol>
+    <symbol id="icon-youtube" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol>
+    <symbol id="icon-tiktok" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.61-.93-.01 2.63.01 5.26-.02 7.88-.07 1.97-.73 3.91-1.87 5.49-1.79 2.49-4.83 4.01-7.88 3.58-2.41-.3-4.64-1.67-6-3.7-2.24-3.27-1.85-8.03.95-10.81 1.72-1.75 4.19-2.73 6.65-2.58.02 1.36-.03 2.72-.03 4.08-1.35-.12-2.78.28-3.75 1.27-1.13.99-1.56 2.66-1.18 4.09.35 1.39 1.51 2.55 2.93 2.83 1.32.26 2.81-.06 3.73-1.08.69-.78 1.03-1.83 1.06-2.88.04-4.53.01-9.06.03-13.59z"/></symbol>
+    <symbol id="icon-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+  </svg>
+  <header class="mast">
+    <a class="brand" href="#top" data-aria-label="home" aria-label="World Simp & Friends, trang chủ">
+      <img src="assets/imgs/logo-mobile.webp" alt="" width="66" height="66">
+    </a>
 
-<body>
-    <!-- Global Loading Screen -->
-    <div id="global-loader" class="global-loader">
-        <div class="global-loader__bg"></div>
-        <div class="global-loader__shimmer"></div>
-        <div class="global-loader__content">
-            <div class="global-loader__logo-wrapper">
-                <div class="global-loader__ring"></div>
-                <img src="/assets/imgs/logo.webp" alt="Loading Logo" class="global-loader__logo" fetchpriority="high">
-            </div>
-            <div class="global-loader__text">Loading</div>
-        </div>
+    <button type="button" class="menu" data-aria-label="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><span></span><span></span></button>
+    <nav id="navigation" data-aria-label="nav" aria-label="Điều hướng chính">
+      <a href="#about" data-i18n="about">About</a><a href="#works" data-i18n="works">Works</a><a href="#network" data-i18n="network">Network</a><a href="#partners" data-i18n="partners">Partners</a><a href="#contact" data-i18n="contact">Contact</a>
+    </nav>
+    <a class="ticket" href="https://buy.worldsimp.com/" target="_blank" rel="noopener">
+      <span data-i18n="tickets">Mua vé</span><svg aria-hidden="true"><use href="#out"/></svg>
+    </a>
+    <div class="locale">
+      <button type="button" class="locale-trigger" aria-expanded="false" aria-controls="language-options" aria-label="Ngôn ngữ · Tiếng Việt">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/>
+        </svg>
+        <span class="locale-code">VI</span>
+        <svg class="chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg>
+      </button>
+      <div id="language-options" role="group" data-aria-label="language" aria-label="Ngôn ngữ" hidden>
+        <button lang="vi" type="button" aria-pressed="true"><span aria-hidden="true">VI</span>Tiếng Việt</button>
+        <button lang="en" type="button" aria-pressed="false"><span aria-hidden="true">EN</span>English</button>
+        <button lang="ja" type="button" aria-pressed="false"><span aria-hidden="true">JA</span>日本語</button>
+      </div>
     </div>
-
-    <div class="app initial-loading">
-        <header class="header" role="banner">
-            <a data-route="home" href="/home" class="header__title" aria-label="WS&F — Home">
-                <div class="logo">
-                    <img src="/assets/imgs/logo.webp"
-                        srcset="/assets/imgs/logo-mobile.webp 256w, /assets/imgs/logo.webp 922w"
-                        sizes="(max-width: 600px) 256px, 922px" alt="WS&F Logo" width="50" height="50">
-                </div>
-                <!-- <p aria-hidden="true">WS&F</p> -->
+  </header>
+  <main>
+    <section class="opening" aria-label="World Simp &amp; Friends">
+      <img src="assets/imgs/together-wesimp.webp" data-alt="cover" width="1600" height="1067" fetchpriority="high" alt="Ảnh tập thể tại buổi gặp mặt Together, We Simp ở TP.HCM">
+      <div class="signature">
+        <h1 lang="en"><span class="title-line"><span>World Simp</span></span> <span class="title-line"><span><em>&amp;</em> Friends</span></span></h1>
+      </div>
+      <a class="continue" href="#about"><svg aria-hidden="true"><use href="#arrow"/></svg><span data-i18n="scroll">Cuộn xuống</span></a>
+    </section>
+    <section class="about block" id="about">
+      <div class="about-copy">
+        <h2 data-i18n="aboutHeading">About <em>us</em></h2>
+        <p data-i18n="intro">World Simp &amp; Friends là một tập thể sáng tạo tại Việt Nam, hình thành từ cộng đồng fan anime và VTuber.</p>
+        <p data-i18n="approach">Tụi mình cùng các nhóm fan tổ chức những buổi offline và suất chiếu riêng. Mỗi cộng đồng có gu thẩm mỹ, cách nói chuyện và những câu đùa riêng. Đó là chất liệu để tụi mình viết kịch bản, thiết kế không gian và làm ấn phẩm cho từng chương trình.</p>
+        <p data-i18n="community">Tụi mình muốn mở rộng cơ hội để fan cùng làm sự kiện. Một người đến dự buổi offline lần này có thể là người vẽ poster, dẫn chương trình hay đứng ra tổ chức buổi tiếp theo.</p>
+        <p data-i18n="future">Bên cạnh các dự án cộng đồng, hướng đi lâu dài của WS&amp;F là hợp tác với các tác giả và họa sĩ Việt Nam để phát triển những nhân vật và câu chuyện của riêng nhóm.</p>
+        <a href="#works" class="textlink" data-i18n="explore">Xem sự kiện<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <figure class="about-frame">
+        <img class="wide-shot" src="assets/portfolio/lobby.webp" data-alt="lobby" alt="Bảng chào Yến Hội Ma Nữ ở sảnh rạp" width="1600" height="1067" loading="lazy">
+        <img class="close-up" src="assets/portfolio/portrait.webp" data-alt="portrait" alt="Một bạn cosplay Madoka ở sảnh rạp" width="1400" height="2100" loading="lazy">
+        <figcaption>
+          Yến Hội Ma Nữ
+          <span class="event-meta"><span>Gò Vấp</span> <time class="date" datetime="2026-12-12">12.12.2026</time></span>
+        </figcaption>
+      </figure>
+    </section>
+    <section id="works" class="block" aria-labelledby="works-title">
+      <header class="section-bar">
+        <h2 id="works-title" data-i18n="works">Works<sup id="total" aria-live="polite"></sup></h2>
+        <div class="years" role="group" data-aria-label="filter" aria-label="Lọc sự kiện theo năm"></div>
+      </header>
+      <div class="events-grid" id="event-list"></div>
+      <template id="event-card">
+        <a class="event">
+          <span class="banner"><img loading="lazy" decoding="async" alt=""></span>
+          <h3><span></span><svg aria-hidden="true"><use href="#out"/></svg></h3>
+          <span class="event-meta"><span class="date"></span><span class="type"></span></span>
+        </a>
+      </template>
+    </section>
+    <section id="network" class="directory" aria-labelledby="network-title">
+      <header class="network-cover">
+        <img src="assets/portfolio/foyer.webp" data-alt="foyer" loading="lazy" alt="Các bạn fan đến nhận vé và quà ở sảnh">
+        <h2 id="network-title" data-i18n="networkHeading">Our <em>network</em></h2>
+      </header>
+      <div class="communities">
+        <article>
+          <img loading="lazy" alt="" src="assets/imgs/worldsimp.webp">
+          <h3>World Simp &amp; Friends</h3>
+          <div class="socials">
+            <a href="https://www.facebook.com/worldsimp235" target="_blank" rel="noopener noreferrer" aria-label="Facebook · World Simp &amp; Friends">
+              <svg aria-hidden="true"><use href="#icon-facebook"/></svg><span>Facebook</span>
             </a>
-
-            <!-- Desktop Nav -->
-            <nav class="header__nav" aria-label="Main navigation">
-                <ul>
-                    <li>
-                        <a href="/home" data-route="home">About</a>
-                    </li>
-                    <li>
-                        <a href="/projects" data-route="projects">Projects</a>
-                    </li>
-                    <li>
-                        <a href="/home#network" data-route="home">Network</a>
-                    </li>
-                    <li>
-                        <a href="/home#partner" data-route="home">Partner</a>
-                    </li>
-                </ul>
-            </nav>
-
-            <!-- Hamburger (mobile only) -->
-            <button class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
-                <span class="hamburger__bar"></span>
-                <span class="hamburger__bar"></span>
-                <span class="hamburger__bar"></span>
-            </button>
-        </header>
-
-        <!-- Mobile Nav Overlay -->
-        <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" aria-hidden="true">
-            <a href="/home" data-route="home">About</a>
-            <a href="/projects" data-route="projects">Projects</a>
-            <a href="/home#network" data-route="home">Network</a>
-            <a href="/home#partner" data-route="home">Partner</a>
-        </nav>
-
-        <main class="content" id="main-content"></main>
-
-        <footer class="footer" role="contentinfo">
-            <nav class="footer__links" aria-label="Footer navigation">
-                <a href="/home" data-route="home">About</a>
-                <a href="/projects" data-route="projects">Projects</a>
-                <a href="/home#network" data-route="home">Network</a>
-                <a href="/home#partner" data-route="home">Partner</a>
-            </nav>
-            <p class="copy">© 2025 WS&F — World Simp &amp;&nbsp;Friends.</p>
-        </footer>
+          </div>
+          <svg class="network-arrow" aria-hidden="true"><use href="#out"/></svg>
+        </article>
+        <article>
+          <img loading="lazy" alt="" src="assets/imgs/oricon.webp">
+          <h3>Oricon Project</h3>
+          <div class="socials">
+            <a href="https://www.facebook.com/oriconproject" target="_blank" rel="noopener noreferrer" aria-label="Facebook · Oricon Project">
+              <svg aria-hidden="true"><use href="#icon-facebook"/></svg><span>Facebook</span>
+            </a>
+            <a href="https://x.com/oriconproject" target="_blank" rel="noopener noreferrer" aria-label="X · Oricon Project">
+              <svg aria-hidden="true"><use href="#icon-x"/></svg>
+            </a>
+          </div>
+          <svg class="network-arrow" aria-hidden="true"><use href="#out"/></svg>
+        </article>
+        <article>
+          <img loading="lazy" alt="" src="assets/imgs/StellaWorks.webp" width="720" height="720">
+          <h3>StellaWorks</h3>
+          <div class="socials">
+            <a href="https://github.com/World-Simp-Friends" target="_blank" rel="noopener noreferrer" aria-label="GitHub · StellaWorks">
+              <svg aria-hidden="true"><use href="#icon-github"/></svg><span>GitHub</span>
+            </a>
+          </div>
+          <svg class="network-arrow" aria-hidden="true"><use href="#out"/></svg>
+        </article>
+        <article>
+          <img loading="lazy" alt="" src="assets/imgs/worldlotho.webp">
+          <h3>World Lọt Hố</h3>
+          <div class="socials compact">
+            <a href="https://www.facebook.com/worldlotho" target="_blank" rel="noopener noreferrer" aria-label="Facebook · World Lọt Hố">
+              <svg aria-hidden="true"><use href="#icon-facebook"/></svg><span>Facebook</span>
+            </a>
+            <a href="https://www.youtube.com/@WorldLotHo" target="_blank" rel="noopener noreferrer" aria-label="YouTube · World Lọt Hố">
+              <svg aria-hidden="true"><use href="#icon-youtube"/></svg><span>YouTube</span>
+            </a>
+            <a href="https://www.tiktok.com/@worldlotho" target="_blank" rel="noopener noreferrer" aria-label="TikTok · World Lọt Hố">
+              <svg aria-hidden="true"><use href="#icon-tiktok"/></svg><span>TikTok</span>
+            </a>
+            <a href="https://x.com/wlh_holofanvn" target="_blank" rel="noopener noreferrer" aria-label="X · World Lọt Hố">
+              <svg aria-hidden="true"><use href="#icon-x"/></svg>
+            </a>
+          </div>
+          <svg class="network-arrow" aria-hidden="true"><use href="#out"/></svg>
+        </article>
+      </div>
+    </section>
+    <section id="partners" class="block directory" aria-labelledby="partners-title">
+      <h2 id="partners-title" data-i18n="partnersHeading">Our <em>partners</em></h2>
+      <div class="logo-strip">
+        <ul class="logos" data-aria-label="logos" aria-label="Đối tác trên cổng vé">
+          <li><img src="assets/partners/beta-cinemas.webp" alt="Beta Cinemas" loading="lazy"></li>
+          <li><img src="assets/partners/lotte-cinema.webp" alt="Lotte Cinema" loading="lazy"></li>
+          <li><img src="assets/partners/hobby-horizon.webp" alt="Hobby Horizon" loading="lazy"></li>
+          <li><img src="assets/partners/stellar-steps.webp" alt="Stellar Steps" loading="lazy"></li>
+          <li><img src="assets/partners/box8.webp" alt="Box8" loading="lazy"></li>
+          <li><img src="assets/partners/peopo-store.webp" alt="PeoPo Store" loading="lazy"></li>
+          <li><img src="assets/partners/photo-time.webp" alt="Photo Time" loading="lazy"></li>
+          <li><img src="assets/partners/m-figure.webp" alt="M Figure" loading="lazy"></li>
+          <li><img src="assets/partners/otaku-yuki.webp" alt="Otaku Yuki" loading="lazy"></li>
+          <li><img src="assets/partners/acacia.webp" alt="Acacia" loading="lazy"></li>
+          <li><img src="assets/partners/sepay.webp" alt="SePay" loading="lazy"></li>
+        </ul>
+      </div>
+      <div class="partners">
+        <a href="https://www.facebook.com/HobbyHorizonVN" target="_blank" rel="noopener noreferrer">
+          <img src="assets/imgs/hobbyhorizon.webp" alt="" loading="lazy">
+          <span class="partner-name">Hobby Horizon</span>
+          <span class="partner-channel"><svg aria-hidden="true"><use href="#icon-facebook"/></svg>Facebook</span>
+          <svg class="network-arrow" aria-hidden="true"><use href="#out"/></svg>
+        </a>
+        <a href="https://www.facebook.com/PeoPoStore" target="_blank" rel="noopener noreferrer">
+          <img src="assets/imgs/peopostore.webp" alt="" loading="lazy">
+          <span class="partner-name">PeoPo Store</span>
+          <span class="partner-channel"><svg aria-hidden="true"><use href="#icon-facebook"/></svg>Facebook</span>
+          <svg class="network-arrow" aria-hidden="true"><use href="#out"/></svg>
+        </a>
+        <a href="https://www.facebook.com/CabWeebs" target="_blank" rel="noopener noreferrer">
+          <img src="assets/imgs/cabweebs.webp" alt="" loading="lazy">
+          <span class="partner-name">Cab Weebs</span>
+          <span class="partner-channel"><svg aria-hidden="true"><use href="#icon-facebook"/></svg>Facebook</span>
+          <svg class="network-arrow" aria-hidden="true"><use href="#out"/></svg>
+        </a>
+        <a href="https://www.facebook.com/stellarsteps.event" target="_blank" rel="noopener noreferrer">
+          <img src="assets/imgs/stellarstep.webp" alt="" loading="lazy">
+          <span class="partner-name">Stellar Steps</span>
+          <span class="partner-channel"><svg aria-hidden="true"><use href="#icon-facebook"/></svg>Facebook</span>
+          <svg class="network-arrow" aria-hidden="true"><use href="#out"/></svg>
+        </a>
+        <a href="https://www.facebook.com/fantasia.fes" target="_blank" rel="noopener noreferrer">
+          <img src="assets/imgs/fantasia.webp" alt="" loading="lazy">
+          <span class="partner-name">Fantasia</span>
+          <span class="partner-channel"><svg aria-hidden="true"><use href="#icon-facebook"/></svg>Facebook</span>
+          <svg class="network-arrow" aria-hidden="true"><use href="#out"/></svg>
+        </a>
+        <a href="https://www.youtube.com/channel/UC2VxkfMItkdPH4LGRtraHsA" target="_blank" rel="noopener noreferrer">
+          <img src="assets/imgs/suwako-nao.webp" alt="" loading="lazy">
+          <span class="partner-name">Sứa Có Não</span>
+          <span class="partner-channel"><svg aria-hidden="true"><use href="#icon-youtube"/></svg>YouTube</span>
+          <svg class="network-arrow" aria-hidden="true"><use href="#out"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer id="contact" class="block">
+    <div class="contact-row">
+      <h2 data-i18n="contact">Contact</h2>
+      <a href="#top" class="up" data-aria-label="toTop" aria-label="Lên đầu trang"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
+    <a class="email" href="mailto:contact@worldsimp.com">contact@worldsimp.com <svg><use href="#out"/></svg></a>
+    <div class="foot">
+      <span>© World Simp &amp; Friends</span>
+      <a href="https://github.com/World-Simp-Friends" target="_blank" rel="noopener" data-i18n="engineering">Kỹ thuật<svg><use href="#out"/></svg></a>
+      <a href="https://www.facebook.com/worldsimp235" target="_blank" rel="noopener">Facebook <svg><use href="#out"/></svg></a>
+      <a href="https://buy.worldsimp.com/help/tickets" target="_blank" rel="noopener" data-i18n="support">Hỗ trợ vé<svg><use href="#out"/></svg></a>
 
-    <!-- Global Event Modal -->
-    <div id="event-modal" class="event-modal" aria-hidden="true" role="dialog" aria-modal="true" tabindex="-1">
-        <div class="event-modal__backdrop" id="event-modal-backdrop"></div>
-        <div class="event-modal__container">
-            <button class="event-modal__close" id="event-modal-close" aria-label="Close modal">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-            </button>
-            <div class="event-modal__content">
-                <div class="event-modal__cover">
-                    <!-- img and overlay injected by JS -->
-                </div>
-                <div class="event-modal__body">
-                    <div class="event-modal__badges" id="modal-badges"></div>
-                    <h3 class="event-modal__title" id="modal-title"></h3>
-
-                    <div class="event-modal__info-grid" id="modal-info-grid">
-                        <!-- info rows injected here if present -->
-                    </div>
-
-                    <div class="event-modal__desc" id="modal-desc"></div>
-
-                    <div class="event-modal__actions" id="modal-actions">
-                        <!-- social/action links injected here -->
-                    </div>
-                </div>
-            </div>
-        </div>
     </div>
-
-    <script defer src="/js/app.js"></script>
-    <script src="/js/main.js" defer></script>
+    <div class="colophon" aria-hidden="true">World Simp <em>&amp;</em> Friends</div>
+  </footer>
+  <dialog aria-labelledby="title" aria-describedby="story-copy">
+    <div class="dialog-head">
+      <div class="work-number" data-i18n="works">Works<span></span><small></small></div>
+      <button class="copy-link">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#copy"/><path d="M4 12l5 5L20 6"/></svg>
+        <span data-i18n="copy" aria-live="polite">Sao chép link</span>
+      </button>
+      <button data-aria-label="close" aria-label="Đóng" class="close" autofocus><svg aria-hidden="true"><use href="#exit"/></svg></button>
+    </div>
+    <div class="story">
+      <button type="button" class="gallery" data-aria-label="zoom" aria-label="Phóng to ảnh sự kiện" aria-pressed="false">
+        <span class="photo-frame"><img alt=""></span>
+        <span class="when">
+          <strong></strong><span></span>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path class="expand" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>
+            <path class="shrink" d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/>
+          </svg>
+        </span>
+      </button>
+      <div class="brief">
+        <p class="format"><span></span><span></span></p>
+        <h2 id="title" aria-live="polite"></h2>
+        <p id="story-copy"></p>
+        <dl class="facts"></dl>
+        <nav class="sources" data-aria-label="links" aria-label="Liên kết sự kiện"></nav>
+      </div>
+    </div>
+    <nav class="dialog-foot" data-aria-label="browse" aria-label="Chuyển sự kiện">
+      <a class="back-work">
+        <svg aria-hidden="true"><use href="#arrow"/></svg><img alt="">
+        <span data-i18n="previous">Sự kiện trước<strong></strong></span>
+      </a>
+      <a class="next-work">
+        <svg aria-hidden="true"><use href="#arrow"/></svg><img alt="">
+        <span data-i18n="next">Sự kiện tiếp<strong></strong></span>
+      </a>
+    </nav>
+  </dialog>
 </body>
-
 </html>

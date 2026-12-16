@@ -7,7 +7,7 @@ export default async function renderVideo(slug) {
     if (!video) {
         return `
         <div class="video-not-found">
-            <h2>Video not found...</h2>
+            <h2 data-i18n="missing">Video not found...</h2>
         </div>`;
     }
 
@@ -24,7 +24,7 @@ export default async function renderVideo(slug) {
         } else {
             mediaContent = `
                 <iframe width="640" height="360" src="${video.linkEmbed}" 
-                        title="YouTube video player" frameborder="0"
+                        data-title="player" title="YouTube video player" frameborder="0"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; 
                                gyroscope; picture-in-picture; web-share"
                         referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
@@ -41,20 +41,20 @@ export default async function renderVideo(slug) {
         } else if (video.imageEmbed.url) {
             mediaContent = `<img src="${video.imageEmbed.url}" alt="${video.title}" width="100%" height="100%" />`;
         } else {
-            mediaContent = `<p style="font-size: 2rem; color: red;">Error: No media available</p>`;
+            mediaContent = `<p data-i18n="noMedia">Media unavailable</p>`;
         }
     } else {
-        mediaContent = `<p style="font-size: 2rem; color: red;">Error: No media available</p>`;
+        mediaContent = `<p data-i18n="noMedia">Media unavailable</p>`;
     }
 
     return `
         <div class="wrapper">
             <div class="page">
                 <div>
-                    <p class="page__title">${video.title || "No title"}</p>
+                    <p class="page__title" ${video.title ? '' : 'data-i18n="noTitle"'}>${video.title || "No title"}</p>
                 </div>
                 <div class="page__heading">
-                    <p class="page__artist">${video.nameArtist || "Unknown artist"}</p>
+                    <p class="page__artist" ${video.nameArtist ? '' : 'data-i18n="noArtist"'}>${video.nameArtist || "Unknown artist"}</p>
                 </div>
                 <div class="page__wrapper">
                     <div class="page__youtube">
@@ -64,27 +64,27 @@ export default async function renderVideo(slug) {
 
                 <div class="page__about">
                     <div class="page__credit">
-                        <h1 class="page__credit__title">CREDIT</h1>
+                        <h1 class="page__credit__title" data-i18n="credit">CREDIT</h1>
                         <div class="page__credit__html">
                         ${
-                            (video.descCredit || "Nothing or updating...")
+                            video.descCredit ? video.descCredit
                               .split(/\r?\n+/)
                               .filter(line => line.trim() !== '')
                               .map(line => `<p>${line.trim()}</p>`)
-                              .join('')
+                              .join('') : '<p data-i18n="pending"></p>'
                         }
                         </div>
                     </div>
 
                     <div class="page__desc">
-                        <h1 class="page__desc__title">ABOUT</h1>
+                        <h1 class="page__desc__title" data-i18n="about">ABOUT</h1>
                         <div class="page__desc__html">
                         ${
-                            (video.descAbout || "Nothing or updating...")
+                            video.descAbout ? video.descAbout
                               .split(/\r?\n+/)
                               .filter(line => line.trim() !== '')
                               .map(line => `<p>${line.trim()}</p>`)
-                              .join('')
+                              .join('') : '<p data-i18n="pending"></p>'
                         }
                         </div>
                     </div>
