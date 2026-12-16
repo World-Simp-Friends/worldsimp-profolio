@@ -4,7 +4,7 @@ const $ = selector => document.querySelector(selector);
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const byId = new Map(events.map(event => [event.id, event]));
 const {t} = i18n;
-let baseTitle;
+const baseTitle = document.title;
 const dialog = $('dialog');
 const workURL = work => '#work/' + work.id;
 const number = n => String(n).padStart(2, '0');
@@ -54,10 +54,7 @@ function setupLanguage() {
       option.setAttribute('aria-pressed', String(selected));
       if (selected) trigger.setAttribute('aria-label', t('language') + ' · ' + option.lastChild.textContent);
     }
-    baseTitle = 'World Simp & Friends — ' + t('pageTitle');
-    document.title = baseTitle;
     $('meta[name="description"]').content = 'World Simp & Friends — ' + t('description');
-    $('meta[property="og:title"]').content = baseTitle;
     $('meta[property="og:description"]').content = t('description');
     if (!mediaPage) {
       const caption = $('.about-frame time');
@@ -89,7 +86,7 @@ function setupLanguage() {
       if (Math.abs(delta) > 1) window.scrollBy({top:delta,behavior:'instant'});
     }
     if (motion.matches) return;
-    const visible = [...document.querySelectorAll('.locale-code, #navigation a, .ticket span, .continue span, main [data-i18n], footer [data-i18n], .years button:first-child, .event-meta .type, .event-meta .date')]
+    const visible = [...document.querySelectorAll('.locale-code, #navigation a, .ticket span, .continue span, main [data-i18n], footer [data-i18n], .years button:first-child, .more-label, .event-meta .type, .event-meta .date')]
       .filter(el => {
         if (el.dataset.i18n && t(el.dataset.i18n, previous) === t(el.dataset.i18n)) return false;
         const box = el.getBoundingClientRect();
@@ -243,19 +240,54 @@ function setupWorks() {
   cards.forEach(({card}) => reveal.observe(card));
   grid.addEventListener('focusin', e => running.get(e.target.closest('.event'))?.finish());
 
+  const mobile = matchMedia('(max-width:760px)');
+  const limit = 6;
+  const more = $('.more-events');
+  const total = $('#total');
+  let expanded = false;
+  let remaining = [];
+
+  function translateMore() {
+    $('.more-label').textContent = t('moreEvents').replace('{count}', remaining.length);
+  }
+
+  function updateList() {
+    const year = years.querySelector('[aria-pressed=true]').value;
+    const maxVisible = mobile.matches && !expanded ? limit : Infinity;
+    let count = 0;
+    remaining = [];
+    for (const item of cards) {
+      const matches = !year || item.year === year;
+      if (matches) count++;
+      item.card.hidden = !matches || count > maxVisible;
+      if (matches && count > maxVisible) remaining.push(item);
+    }
+    total.textContent = number(count);
+    more.hidden = !remaining.length;
+    if (more.hidden) return;
+    translateMore();
+    $('.more-photos').replaceChildren(...remaining.slice(0, 3).map(({card}) =>
+      card.querySelector('img').cloneNode()
+    ));
+  }
+
+  more.addEventListener('click', () => {
+    const first = remaining[0].card;
+    expanded = true;
+    updateList();
+    first.focus({preventScroll:true});
+    first.scrollIntoView({block:'nearest'});
+  });
+  mobile.addEventListener('change', updateList);
+
   function applyFilter(selected) {
     if (selected.getAttribute('aria-pressed') === 'true') return;
     const previous = motion.matches ? null : cards.map(({card}) => card.getBoundingClientRect());
     for (const animation of running.values()) animation.cancel();
     running.clear();
     for (const button of years.children) button.setAttribute('aria-pressed', String(selected === button));
-    let count = 0;
-    for (const {card, year} of cards) {
-      card.hidden = !!selected.value && selected.value !== year;
-      if (!card.hidden) count++;
-    }
-    const total = $('#total');
-    total.textContent = number(count);
+    expanded = false;
+    updateList();
 
     // Read the final layout together before starting any animations.
     const current = previous && cards.map(({card}) => card.getBoundingClientRect());
@@ -285,9 +317,10 @@ function setupWorks() {
     button.onclick = () => applyFilter(button);
     years.append(button);
   }
-  $('#total').textContent = number(cards.length);
+  updateList();
   function translateCards() {
     years.firstElementChild.textContent = t('all');
+    if (!more.hidden) translateMore();
     for (const {card, work} of cards) {
       card.querySelector('.date').textContent = i18n.date(work.date);
       card.querySelector('.type').textContent = t(work.type);
@@ -484,7 +517,7 @@ function displayProject(work, direction) {
     ? picture.cloneNode() : null;
   resetSlide();
   dialog.dataset.work = workURL(work);
-  document.title = work.title + ' — World Simp & Friends';
+  document.title = work.title + ' — ' + baseTitle;
   showSequence(work);
   showBrief(work);
   picture.src = work.photo;

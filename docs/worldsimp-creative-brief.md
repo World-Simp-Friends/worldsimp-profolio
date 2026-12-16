@@ -43,11 +43,11 @@ Works giữ nguyên cả 15 ảnh sự kiện trên web cũ, kể cả ảnh nh�
 | Khu vực | Cách trình bày |
 | --- | --- |
 | About | Giới thiệu nguồn gốc của nhóm, cách làm việc với các cộng đồng fan và cơ hội để người tham dự cùng làm chương trình. Phần kết nói về định hướng sáng tác nhân vật và câu chuyện riêng trong tương lai. |
-| [Works](worldsimp-works.jpg) | Hiện đủ 15 sự kiện từ mới đến cũ. Các ảnh có cùng kích thước. Tên sự kiện và mũi tên nằm ngay dưới ảnh, dòng phụ ghi ngày và loại sự kiện. Bộ lọc năm mặc định là Tất cả. Lưới gồm ba cột trên desktop, hai trên tablet và một trên điện thoại. |
+| [Works](worldsimp-works.jpg) | Sắp xếp 15 sự kiện từ mới đến cũ. Trên [màn hình rộng tối đa 760 px](worldsimp-works-mobile.jpg), mỗi lần chọn năm sẽ hiện tối đa 6 sự kiện đầu tiên. Nút Xem thêm cho biết số sự kiện còn lại và mở toàn bộ trong một lần chạm. Màn hình lớn hơn hiển thị đủ các sự kiện khớp với bộ lọc. |
 | Popup sự kiện | Trên [desktop](worldsimp-project.jpg), ảnh và chú thích ở bên trái, nội dung và liên kết ở bên phải. Trên [điện thoại](worldsimp-project-mobile.jpg), ảnh nằm trên phần giới thiệu. Chạm ảnh để phóng to, kéo ngang để xem chi tiết. Các nút trước và sau giữ bộ lọc năm của Works. Mỗi sự kiện có một địa chỉ dạng `#work/yen-hoi-ma-nu`. Khi đóng, người xem quay lại vị trí cũ. |
 | [Our network](worldsimp-network.jpg) | Bên cạnh ảnh quầy nhận vé là World Simp & Friends, Oricon Project, [StellaWorks](https://github.com/World-Simp-Friends) và World Lọt Hố. Mỗi hàng mở kênh chính, các biểu tượng dẫn đến từng nền tảng. Trên [điện thoại](worldsimp-network-mobile.jpg), ảnh nằm trên danh sách. |
 | [Our partners](worldsimp-partners.jpg) | Dải 11 logo từ [cổng vé](https://buy.worldsimp.com/) tự trượt liên tục, tạm dừng khi rê chuột vào. Sáu liên kết bên dưới dùng cùng kiểu ảnh, tên và nhãn kênh với Our network. Lưới có ba cột trên desktop và hai cột trên [điện thoại](worldsimp-partners-mobile.jpg). Hobby Horizon, PeoPo Store và Stellar Steps xuất hiện ở cả hai nhóm, tổng cộng 14 đối tác. |
-| Contact | Email hợp tác, Engineering, Facebook và hỗ trợ vé. Ticketing có đường dẫn riêng trên thanh điều hướng. |
+| Contact | Email hợp tác và Facebook. Ticketing có đường dẫn riêng trên thanh điều hướng. |
 
 ### Ghi chú tư liệu
 

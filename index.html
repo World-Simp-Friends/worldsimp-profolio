@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>World Simp &amp; Friends — Sự kiện và dự án của fan anime Việt Nam</title>
+  <title>World Simp &amp; Friends</title>
   <meta name="description" content="World Simp &amp; Friends — Tập thể sáng tạo tại Việt Nam. Khám phá các buổi fan screening, dự án cộng đồng, ấn phẩm và các đối tác cùng WS&amp;F.">
   <script>
     // Keep inbound links from the previous site on hosts with an SPA fallback.
@@ -20,7 +20,7 @@
   </script>
   <link rel="canonical" href="https://worldsimp.com/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="World Simp &amp; Friends — Sự kiện và dự án của fan anime Việt Nam">
+  <meta property="og:title" content="World Simp &amp; Friends">
   <meta property="og:description" content="Các dự án, sự kiện và cộng đồng cùng World Simp &amp; Friends tại Việt Nam.">
   <meta property="og:url" content="https://worldsimp.com/">
   <meta property="og:image" content="https://worldsimp.com/assets/portfolio/audience.webp">
@@ -33,10 +33,10 @@
   <link rel="icon" href="assets/imgs/favicon/favicon-32x32.png">
   <link rel="preload" as="font" crossorigin href="assets/fonts/archivo-latin-standard-normal.woff2" type="font/woff2">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="css/portfolio.css">
-  <script src="js/i18n.js" defer></script>
+  <link rel="stylesheet" href="css/portfolio.css?v=2">
+  <script src="js/i18n.js?v=2" defer></script>
   <script src="js/events.js" defer></script>
-  <script src="js/portfolio.js" defer></script>
+  <script src="js/portfolio.js?v=2" defer></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
@@ -109,6 +109,11 @@
         <div class="years" role="group" data-aria-label="filter" aria-label="Lọc sự kiện theo năm"></div>
       </header>
       <div class="events-grid" id="event-list"></div>
+      <button class="more-events" type="button" aria-controls="event-list" hidden>
+        <span class="more-photos" aria-hidden="true"></span>
+        <span class="more-label"></span>
+        <span class="more-arrow" aria-hidden="true"><svg><use href="#arrow"/></svg></span>
+      </button>
       <template id="event-card">
         <a class="event">
           <span class="banner"><img loading="lazy" decoding="async" alt=""></span>
@@ -242,10 +247,7 @@
     <a class="email" href="mailto:admin@worldsimp.com">admin@worldsimp.com <svg><use href="#out"/></svg></a>
     <div class="foot">
       <span>© World Simp &amp; Friends</span>
-      <a href="https://github.com/World-Simp-Friends" target="_blank" rel="noopener" data-i18n="engineering">Kỹ thuật<svg><use href="#out"/></svg></a>
       <a href="https://www.facebook.com/worldsimp235" target="_blank" rel="noopener">Facebook <svg><use href="#out"/></svg></a>
-      <a href="https://buy.worldsimp.com/help/tickets" target="_blank" rel="noopener" data-i18n="support">Hỗ trợ vé<svg><use href="#out"/></svg></a>
-
     </div>
     <div class="colophon" aria-hidden="true">World Simp <em>&amp;</em> Friends</div>
   </footer>

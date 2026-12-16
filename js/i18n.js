@@ -9,7 +9,6 @@ const i18n = (() => {
 
   // Columns follow the order of the language picker. A | marks the italic part of a heading.
   const strings = {
-    pageTitle: ['Sự kiện và dự án của fan anime Việt Nam', 'Anime fan events and projects in Vietnam', 'ベトナムのアニメファンによるイベントと企画'],
     description: [
       'Tập thể sáng tạo tại Việt Nam. Khám phá các buổi fan screening, dự án cộng đồng, ấn phẩm và các đối tác cùng WS&F.',
       'Meet the creative collective behind fan screenings, community projects and printed artwork in Vietnam, and get to know our partners.',
@@ -56,10 +55,9 @@ const i18n = (() => {
     foyer: ['Các bạn fan đến nhận vé và quà ở sảnh', 'Fans collecting tickets and gifts in the lobby', 'ロビーでチケットと特典を受け取るファン'],
     logos: ['Đối tác trên cổng vé', 'Ticketing partners', 'チケットサイトのパートナー'],
     toTop: ['Lên đầu trang', 'Back to top', 'ページ上部へ'],
-    engineering: ['Kỹ thuật', 'Engineering', '開発チーム'],
-    support: ['Hỗ trợ vé', 'Ticket support', 'チケットサポート'],
     filter: ['Lọc sự kiện theo năm', 'Filter events by year', '開催年で絞り込む'],
     all: ['Tất cả', 'All', 'すべて'],
+    moreEvents: ['Xem thêm {count} sự kiện', 'Show {count} more events', '残り{count}件を表示'],
     copy: ['Sao chép link', 'Copy link', 'リンクをコピー'],
     copied: ['Đã sao chép', 'Link copied', 'コピーしました'],
     copyPrompt: ['Sao chép đường dẫn sự kiện', 'Copy the event link', 'イベントのリンクをコピーしてください'],
