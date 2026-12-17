@@ -1,0 +1,12 @@
+/home / 301
+/home/ / 301
+/projects /#works 301
+/projects/ /#works 301
+/demo / 301
+/demo/ / 301
+/demo/index.html / 301
+/video /works 301
+/video/ /works 301
+/works/ /works 301
+/video/:slug/ /video/:slug 301
+/video/:slug /video 200

@@ -47,7 +47,7 @@ svg {display:block;width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke
 }
 .mast:is(.solid,.expanded) {color:var(--ink)}
 .mast:is(.solid,.expanded):before {opacity:1}
-.mast:is(.solid,.expanded) .brand {filter:brightness(0) saturate(100%) invert(36%) sepia(100%) saturate(2859%) hue-rotate(201deg)}
+.mast:is(.solid,.expanded) .brand,.recap .dialog-head img {filter:brightness(0) saturate(100%) invert(36%) sepia(100%) saturate(2859%) hue-rotate(201deg)}
 .brand {width:calc(var(--nav) * .56);margin-right:auto}
 .mast nav {gap:3.3vw}
 .mast nav a {padding:16px 0}
@@ -219,8 +219,8 @@ h2 em {
 .event {display:block;align-self:start}
 .banner {display:block;aspect-ratio:8/5;background:var(--paper);overflow:hidden}
 .banner img {height:100%;object-fit:cover;transition:transform .45s var(--settle)}
-.event:is([href="#work/offline-ha-noi-2023"],[href="#work/offline-hcm-2023"]) img {object-position:left center}
-.event:is([href="#work/bang-dream-and-chill"],[href="#work/offline-da-nang-2024"]) img {object-position:center top}
+.event:is([data-work="#work/offline-ha-noi-2023"],[data-work="#work/offline-hcm-2023"]) img {object-position:left center}
+.event:is([data-work="#work/bang-dream-and-chill"],[data-work="#work/offline-da-nang-2024"]) img {object-position:center top}
 .event h3 {
   display:flex;align-items:flex-start;justify-content:space-between;gap:16px;
   margin:clamp(16px,1.35vw,25px) 0 0;
@@ -552,7 +552,7 @@ dialog:not(.expanded) .photo-frame {overflow:clip;touch-action:pan-y pinch-zoom}
 .format span:first-child {color:var(--blue);white-space:nowrap}
 .format span:last-child {display:flex;align-items:center;gap:12px;color:#526276}
 .format span:last-child:before {content:"";width:24px;flex:none;height:1px;background:#93a5ba}
-.brief h2 {
+.brief :is(h1,h2) {
   font-size:clamp(26px,8.4cqi,46px);line-height:1.09;margin:.35em 0 .5em;
   letter-spacing:-.04em;text-wrap:balance;overflow-wrap:anywhere
 }
@@ -713,13 +713,15 @@ dialog.expanded :is(.work-number span,.copy-link:hover,.copy-link.copied,.galler
 .media-library .textlink {margin:0 0 36px}
 .media-library .title,.page__title {font:650 clamp(32px,4vw,70px)/1.1 var(--title);letter-spacing:-.04em}
 .media-library .desc,.page__artist {margin:16px 0;font:400 18px/1.5 var(--title);letter-spacing:0}
+.video-index {line-height:1.65;overflow-wrap:anywhere}
+.video-index a:hover {color:var(--blue)}
 .works__genre {display:flex;gap:8px 24px;flex-wrap:wrap;margin:24px 0}
 .works__genre button {min-height:44px}
 .works__genre .active,.work__link:hover {color:var(--blue)}
 .works__wrapper,.page__about,.page__review {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:36px}
 .work__wrapper {display:flex;justify-content:space-between;font-size:13px;margin-bottom:10px}
 .work__link__image {aspect-ratio:16/9;object-fit:cover}
-.work__link__title h1,.page__about h1 {margin:16px 0;font:650 22px/1.25 var(--title);letter-spacing:-.02em}
+.work__link__title h2,.page__about h2 {margin:16px 0;font:650 22px/1.25 var(--title);letter-spacing:-.02em}
 .page__youtube iframe {width:100%;height:auto;aspect-ratio:16/9;border:none}
 .page__about {margin:40px 0;line-height:1.7;overflow-wrap:anywhere}
 
@@ -744,21 +746,21 @@ dialog.expanded :is(.work-number span,.copy-link:hover,.copy-link.copied,.galler
   box-shadow:0 4px 10px #0d28400a,0 14px 40px #071f4030;
   transform-origin:90% 0
 }
-#language-options button {
+#language-options a {
   width:100%;min-height:46px;display:flex;align-items:center;gap:14px;
   padding:0 14px;font:600 14px/1.4 'Be Vietnam Pro',sans-serif;
   border-radius:10px;transition:color .16s,background-color .16s
 }
-#language-options button span {
+#language-options a span {
   width:22px;font:610 12px/1 var(--title);letter-spacing:.055em;color:#63748b
 }
-#language-options button[aria-pressed=true] {background:#edf6ff;color:var(--blue)}
-#language-options button[aria-pressed=true] span {color:inherit}
-#language-options button[aria-pressed=true]:after {
+#language-options a[aria-current=page] {background:#edf6ff;color:var(--blue)}
+#language-options a[aria-current=page] span {color:inherit}
+#language-options a[aria-current=page]:after {
   content:"";margin-left:auto;width:6px;height:11px;
   border:solid currentColor;border-width:0 1.75px 1.75px 0;transform:translateY(-2px) rotate(45deg)
 }
-#language-options button:is(:hover,:focus-visible) {background:#f2f6fa;color:var(--blue);outline-offset:-2px}
+#language-options a:is(:hover,:focus-visible) {background:#f2f6fa;color:var(--blue);outline-offset:-2px}
 @media(prefers-reduced-motion:no-preference) {
   #language-options {
     transition:opacity .15s,transform .24s var(--settle),display .18s allow-discrete
@@ -850,4 +852,27 @@ html:lang(ja) .about-frame .date {white-space:nowrap}
   .work-number span {margin-left:6px}
   html:lang(ja) .work-number {font-size:15px}
   html:lang(ja) .copy-link {font-size:11px}
+}
+
+/* Direct links keep the Works dialog's layout, with normal document scrolling. */
+.recap {--gutter:clamp(16px,4vw,52px);max-width:1320px;margin:auto}
+.recap .dialog-head {margin-bottom:clamp(8px,2vw,28px)}
+.recap .dialog-head img {width:clamp(32px,5vw,52px)}
+.recap .dialog-head nav {display:flex;margin-left:auto}
+.recap .dialog-head nav a {display:grid;place-items:center;width:44px;height:44px;font:650 14px var(--title)}
+.recap .dialog-head nav a:is([aria-current],:hover),.recap .work-number:hover {color:var(--blue)}
+.recap .story {overflow:visible}
+.recap figure {min-width:0}
+.recap .brief h1 {font-family:var(--title);font-weight:625;word-spacing:normal}
+.foot > span {margin-right:auto}
+@media(max-width:900px) {
+ .recap {max-width:680px}
+}
+@media(max-width:480px) {
+ .recap .dialog-head {gap:8px}
+ .recap .work-number {font-size:20px}
+ .recap .dialog-head nav a {width:36px}
+}
+@media(max-width:360px) {
+ .recap .work-number :is(span,small) {display:none}
 }

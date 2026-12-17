@@ -14,7 +14,7 @@ for (const width of [480, 960]) {
   for (const {photo, useOriginal} of events) {
     // The hero is already cached. The last photo is smaller than the 2x preview.
     if (useOriginal) continue;
-    execFileSync('cwebp', ['-quiet', '-resize', String(width), '0', '-q', '85', photo, '-o', dir + '/' + basename(photo)]);
+    execFileSync('cwebp', ['-quiet', '-resize', String(width), '0', '-q', '85', photo.replace(/^\//, ''), '-o', dir + '/' + basename(photo)]);
   }
 }
 

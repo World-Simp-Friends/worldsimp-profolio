@@ -21,7 +21,7 @@ function externalLink(label, href) {
   link.href = href;
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
-  link.append($('#event-card').content.querySelector('svg').cloneNode(true));
+  link.append($('.event h3 svg').cloneNode(true));
   return link;
 }
 
@@ -42,7 +42,7 @@ function setupLanguage() {
     if (open) setMenu(false);
     trigger.setAttribute('aria-expanded', String(open));
     list.hidden = !open;
-    if (focus) (open ? list.querySelector('[aria-pressed=true]') : trigger).focus({preventScroll:true});
+    if (focus) (open ? list.querySelector('[aria-current=page]') : trigger).focus({preventScroll:true});
   }
 
   function render() {
@@ -51,12 +51,29 @@ function setupLanguage() {
     code.textContent = i18n.locale.toUpperCase();
     for (const option of options) {
       const selected = option.lang === i18n.locale;
-      option.setAttribute('aria-pressed', String(selected));
+      if (selected) option.setAttribute('aria-current', 'page');
+      else option.removeAttribute('aria-current');
       if (selected) trigger.setAttribute('aria-label', t('language') + ' · ' + option.lastChild.textContent);
     }
-    $('meta[name="description"]').content = 'World Simp & Friends — ' + t('description');
-    $('meta[property="og:description"]').content = t('description');
+    $('meta[property="og:locale"]').content = i18n.ogLocale();
+    $('.foot a[data-i18n="videos"]').href = i18n.locale === 'vi' ? '/works' : '/works?lang=' + i18n.locale;
     if (!mediaPage) {
+      const canonical = $('link[hreflang="' + i18n.locale + '"]').href;
+      $('link[rel="canonical"]').href = canonical;
+      $('meta[property="og:url"]').content = canonical;
+      $('meta[name="description"]').content = 'World Simp & Friends — ' + t('description');
+      $('meta[property="og:description"]').content = t('description');
+      $('meta[property="og:image:alt"]').content = t('cover');
+      const schema = $('#collection');
+      if (schema.dataset.lang !== i18n.locale) {
+        const page = JSON.parse(schema.textContent);
+        page.inLanguage = schema.dataset.lang = i18n.locale;
+        page.url = canonical;
+        page.mainEntity.itemListElement.forEach((item, index) => {
+          item.url = new URL(i18n.permalink(events[index]), canonical).href;
+        });
+        schema.textContent = JSON.stringify(page);
+      }
       const caption = $('.about-frame time');
       caption.textContent = i18n.date(caption.dateTime.split('-').reverse().join('.'));
     }
@@ -65,9 +82,13 @@ function setupLanguage() {
 
   function updateAddress() {
     const url = new URL(location.href);
-    if (url.searchParams.get('lang') === i18n.locale) return;
-    url.searchParams.set('lang', i18n.locale);
-    history.replaceState(history.state, '', url);
+    if (mediaPage) {
+      url.searchParams.set('lang', i18n.locale);
+    } else {
+      url.pathname = i18n.homePath();
+      url.searchParams.delete('lang');
+    }
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
   }
 
   function choose(language) {
@@ -100,7 +121,11 @@ function setupLanguage() {
   }
 
   trigger.addEventListener('click', e => toggle(list.hidden, list.hidden && e.detail === 0));
-  options.forEach(option => option.addEventListener('click', () => choose(option.lang)));
+  options.forEach(option => option.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    choose(option.lang);
+  }));
   picker.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !list.hidden) {
       e.preventDefault();
@@ -120,10 +145,8 @@ function setupLanguage() {
   document.addEventListener('pointerdown', dismissOutside);
   document.addEventListener('focusin', dismissOutside);
   // Keep shared links in the selected language, including after Back to an older section.
-  if (i18n.locale !== 'vi') updateAddress();
-  window.addEventListener('popstate', () => {
-    if (i18n.locale !== 'vi' || new URL(location.href).searchParams.has('lang')) updateAddress();
-  });
+  if (!mediaPage) updateAddress();
+  window.addEventListener('popstate', updateAddress);
   render();
 }
 
@@ -249,11 +272,9 @@ function previewURL(work, width) {
 
 function setupWorks() {
   const grid = $('#event-list');
-  const template = $('#event-card');
   const years = $('.years');
   const cards = events.map(work => {
-    const card = template.content.firstElementChild.cloneNode(true);
-    card.href = workURL(work);
+    const card = grid.querySelector('[data-work="' + workURL(work) + '"]');
     // Scrolling past a stationary cursor also fires :hover. Only respond to a real move.
     card.addEventListener('pointermove', e => {
       if (e.pointerType === 'mouse' && (e.movementX || e.movementY) && !card.classList.contains('pointed')) {
@@ -262,15 +283,8 @@ function setupWorks() {
     });
     card.addEventListener('pointerleave', () => card.classList.remove('pointed'));
     const image = card.querySelector('img');
-    if (!work.useOriginal) {
-      image.sizes = 'auto, (max-width:600px) 88vw, (max-width:1000px) 44vw, (max-width:1100px) 29vw, min(27vw, 465px)';
-      image.srcset = previewURL(work, 480) + ' 480w, ' + previewURL(work, 960) + ' 960w';
-      image.onerror = () => { image.removeAttribute('srcset'); image.onerror = null; };
-    }
-    image.src = work.photo;
+    image.onerror = () => { image.removeAttribute('srcset'); image.onerror = null; };
     const year = work.date.slice(-4);
-    card.querySelector('h3 span').textContent = work.title;
-    grid.append(card);
     return {card, year, work};
   });
 
@@ -373,6 +387,7 @@ function setupWorks() {
     years.firstElementChild.textContent = t('all');
     if (!more.hidden) translateMore();
     for (const {card, work} of cards) {
+      card.href = i18n.permalink(work);
       card.querySelector('.date').textContent = i18n.date(work.date);
       card.querySelector('.type').textContent = t(work.type);
     }
@@ -409,10 +424,15 @@ function setupPartners() {
   const strip = $('.logo-strip');
   const logos = $('.logos');
   // The second list fills the viewport while the first slides out.
-  const copy = logos.cloneNode(true);
-  copy.setAttribute('aria-hidden', 'true');
   strip.style.setProperty('--count', logos.children.length);
-  strip.append(copy);
+  // Cloning an image can start a request even before it enters the DOM.
+  new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    const copy = logos.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    strip.append(copy);
+  }, {rootMargin:'600px'}).observe(strip);
   new IntersectionObserver(([entry]) => {
     strip.classList.toggle('running', entry.isIntersecting);
   }).observe(strip);
@@ -551,7 +571,8 @@ dialog.addEventListener('keydown', e => {
 });
 
 function setNeighbor(link, work) {
-  link.href = workURL(work);
+  link.dataset.work = workURL(work);
+  link.href = i18n.permalink(work);
   link.querySelector('strong').textContent = work.title;
   link.querySelector('img').src = previewURL(work, 480);
 }
@@ -602,7 +623,7 @@ function showPhoto(work, preview) {
 function displayProject(work, direction) {
   const switching = dialog.open;
   const source = direction ? neighbor(direction).querySelector('img') :
-    $('.event[href="' + workURL(work) + '"] img');
+    $('.event[data-work="' + workURL(work) + '"] img');
   const progress = drag?.progress || 0;
   const previous = switching && direction && !motion.matches && picture.complete
     ? picture.cloneNode() : null;
@@ -676,14 +697,14 @@ function route(direction = 0) {
   const work = byId.get(slug);
   if (work) {
     const {cardID} = history.state || {};
-    const card = !dialog.open && cardID === work.id ? $('.event[href="' + workURL(work) + '"]') : null;
+    const card = !dialog.open && cardID === work.id ? $('.event[data-work="' + workURL(work) + '"]') : null;
     changePhoto(card, true, () => displayProject(work, direction));
     return;
   }
   if (dialog.open) {
     resetSlide();
     if (dialog.classList.contains('expanded')) setExpanded(false, false);
-    const card = story.scrollTop === 0 ? $('.event[href="' + dialog.dataset.work + '"]') : null;
+    const card = story.scrollTop === 0 ? $('.event[data-work="' + dialog.dataset.work + '"]') : null;
     changePhoto(card, false, visible => {
       dialog.close();
       if (visible) card.focus({preventScroll:true});
@@ -695,15 +716,15 @@ function route(direction = 0) {
   if (alias) document.getElementById(alias).scrollIntoView();
 }
 document.addEventListener('click', e => {
-  const link = e.target.closest('a[href^="#work/"]');
+  const link = e.target.closest('a[data-work]');
   if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
   const state = {
     openedHere: dialog.open ? history.state?.openedHere : true,
-    cardID: dialog.open ? history.state?.cardID : link.classList.contains('event') ? link.hash.slice(6) : null
+    cardID: dialog.open ? history.state?.cardID : link.classList.contains('event') ? link.dataset.work.slice(6) : null
   };
-  if (dialog.open) history.replaceState(state, '', link.hash);
-  else history.pushState(state, '', link.hash);
+  if (dialog.open) history.replaceState(state, '', link.dataset.work);
+  else history.pushState(state, '', link.dataset.work);
   route(link.classList.contains('next-work') ? 1 : link.classList.contains('back-work') ? -1 : 0);
 });
 function dismiss() {
@@ -725,10 +746,11 @@ dialog.addEventListener('click', e => {
 });
 $('.copy-link').onclick = async () => {
   const status = $('.copy-link span');
-  const url = location.href;
+  const current = dialog.dataset.work;
+  const url = new URL(i18n.permalink(byId.get(current.slice(6))), location.origin).href;
   try {
     await navigator.clipboard.writeText(url);
-    if (url !== location.href || !dialog.open) return;
+    if (current !== dialog.dataset.work || !dialog.open) return;
     $('.copy-link').classList.add('copied');
     status.textContent = t('copied');
   } catch {

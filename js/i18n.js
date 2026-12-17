@@ -5,7 +5,15 @@ const i18n = (() => {
   const requested = new URL(location.href).searchParams.get('lang');
   let saved;
   try { saved = localStorage.getItem(storageKey); } catch {}
-  let locale = languages.includes(requested) ? requested : languages.includes(saved) ? saved : 'vi';
+  const path = new URL(location.href).pathname;
+  const pathLocale = path.match(/^\/(en|ja)(?:\/|$)/)?.[1];
+  const media = /^\/(works|video)(?:\/|$)/.test(path);
+  let locale = languages.includes(requested) ? requested :
+    pathLocale || (media && languages.includes(saved) ? saved : 'vi');
+
+  const homePath = (lang = locale) => lang === 'vi' ? '/' : '/' + lang + '/';
+  const permalink = (work, lang = locale) => homePath(lang) + 'events/' + work.id + '/';
+  const ogLocale = () => ({vi:'vi_VN', en:'en_US', ja:'ja_JP'})[locale];
 
   // Columns follow the order of the language picker. A | marks the italic part of a heading.
   const strings = {
@@ -75,6 +83,11 @@ const i18n = (() => {
     duration: ['Thời lượng', 'Duration', '開催時間'],
     people: [' người', '', '人'],
     hours: [' giờ', ' hours', '時間'],
+    libraryDescription: [
+      'Video âm nhạc, đồ họa chuyển động và trailer do World Simp & Friends thực hiện. Xem từng dự án và danh sách những người tham gia.',
+      'Browse music videos, motion graphics and trailers by World Simp & Friends, with project details and production credits.',
+      'World Simp & Friendsが手がけたミュージックビデオ、モーショングラフィックス、予告映像を、作品の紹介や制作クレジットとともにご覧いただけます。'
+    ],
     videos: ['Videos', 'Videos', '動画'],
     allVideos: ['← Tất cả video', '← All videos', '← 動画一覧'],
     projects: ['← Dự án của WS&F', '← WS&F projects', '← WS&Fの活動実績'],
@@ -212,10 +225,14 @@ const i18n = (() => {
   }
   function apply(root = document) {
     for (const el of root.querySelectorAll('[data-i18n]')) {
-      const key = el.dataset.i18n;
+      const key = el.getAttribute('data-i18n');
       const [label, accent] = t(key).split('|');
       if (['about','works','network','partners','contact','aboutHeading','networkHeading','partnersHeading','credit','videos'].includes(key)) {
         el.lang = locale === 'vi' ? 'en' : locale;
+      }
+      if (!el.childElementCount) {
+        el.textContent = label;
+        continue;
       }
       const first = el.firstChild;
       if (first?.nodeType === Node.TEXT_NODE) first.data = label;
@@ -237,5 +254,5 @@ const i18n = (() => {
     locale = code;
     try { localStorage.setItem(storageKey, code); } catch {}
   }
-  return {t, date, event, apply, select, get locale() {return locale;}};
+  return {t, date, event, apply, select, homePath, permalink, ogLocale, get locale() {return locale;}};
 })();

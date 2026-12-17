@@ -14,11 +14,11 @@ export default async function () {
           <p class="work__class">${video.category.visibility}</p>
           <p class="work__genre">${video.category.name}</p>
         </div>
-        <a href="/video/${video.slug}?lang=${i18n.locale}" data-route="video" data-slug="${video.slug}" class="work__link">
+        <a href="/video/${video.slug}${i18n.locale === 'vi' ? '' : '?lang=' + i18n.locale}" data-route="video" data-slug="${video.slug}" class="work__link">
           <div class="work__link__wrapper">
-            <img loading="lazy" src="${video.thumbnail.url}" alt="${video.title}" class="work__link__image">
+            <img loading="lazy" width="640" height="360" src="${video.thumbnail.url}" alt="" class="work__link__image">
             <div class="work__link__title">
-                <h1>${video.title}</h1>
+                <h2>${video.title}</h2>
             </div>
           </div>
         </a>
@@ -28,7 +28,7 @@ export default async function () {
   const html = `
     <section class="works">
       <h1 class="title" data-i18n="videos">WORKS</h1>
-      <h2 class="desc" data-i18n="videoHint">Click on the thumbnail for more details</h2>
+      <p class="desc" data-i18n="videoHint">Click on the thumbnail for more details</p>
 
       <div class="works__genre">
         <div class="works__genre__button">

@@ -1,0 +1,14 @@
+{
+  "name": "worldsimp-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "refresh:videos": "node scripts/build-seo.mjs --refresh-videos",
+    "build": "node scripts/build-seo.mjs",
+    "test": "node scripts/build-seo.mjs --check"
+  },
+  "devDependencies": {
+    "image-size": "^2.4.0",
+    "linkedom": "^0.18.15"
+  }
+}

@@ -4,28 +4,31 @@ const [, section, slug] = location.pathname.split('/');
 const detail = section === 'video' && slug;
 const back = document.createElement('a');
 back.className = 'textlink';
-back.href = detail ? '/works' : '/#works';
 back.dataset.i18n = detail ? 'allVideos' : 'projects';
 const content = document.createElement('div');
 content.dataset.i18n = 'loading';
+const fallback = main.querySelector('.video-index');
 main.replaceChildren(back, content);
-main.className = 'block media-library';
-document.querySelector('link[rel="canonical"]').href = 'https://worldsimp.com' + location.pathname;
 
 function translateMedia() {
   i18n.apply(main);
-  const title = content.querySelector('.page__title')?.textContent || i18n.t('videos');
+  const title = content.querySelector('h1')?.textContent || i18n.t('videos');
   document.title = title + ' — World Simp & Friends';
-  // Relative SVG fragments must still resolve against the current page with <base href="/">.
-  document.querySelectorAll('use').forEach(icon => {
-    const fragment = icon.getAttribute('href').split('#').pop();
-    icon.setAttribute('href', location.pathname + location.search + '#' + fragment);
-  });
-  for (const link of document.querySelectorAll('a[href^="/"], a[href^="#"]')) {
-    const url = new URL(link.href);
-    if (url.origin !== location.origin) continue;
-    url.searchParams.set('lang', i18n.locale);
-    link.setAttribute('href', url.pathname + url.search + url.hash);
+  const desc = content.querySelector('.page__desc__html p:not([data-i18n])')?.textContent ||
+    (detail ? title + ' — ' : '') + i18n.t('libraryDescription');
+  document.querySelector('meta[property="og:title"]').content = document.title;
+  document.querySelector('meta[name="description"]').content = desc;
+  document.querySelector('meta[property="og:description"]').content = desc;
+  for (const option of document.querySelectorAll('#language-options a')) {
+    option.href = location.pathname + '?lang=' + option.lang;
+  }
+  for (const link of document.querySelectorAll('.brand, #navigation a')) {
+    link.href = i18n.homePath() + link.hash;
+  }
+  const query = i18n.locale === 'vi' ? '' : '?lang=' + i18n.locale;
+  back.href = detail ? '/works' + query : i18n.homePath() + '#works';
+  for (const link of content.querySelectorAll('.work__link')) {
+    link.setAttribute('href', link.pathname + query);
   }
 }
 
@@ -36,7 +39,14 @@ try {
   const html = await page.default(slug);
   delete content.dataset.i18n;
   content.innerHTML = html;
+  if (content.querySelector('.video-not-found')) {
+    const robots = document.createElement('meta');
+    robots.name = 'robots';
+    robots.content = 'noindex';
+    document.head.append(robots);
+  }
 } catch {
   content.dataset.i18n = 'loadError';
+  if (fallback) main.append(fallback);
 }
 translateMedia();

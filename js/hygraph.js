@@ -56,6 +56,9 @@ export async function fetchVideos() {
       }
 
       const json = await response.json();
+      if (json.errors?.length || !Array.isArray(json.data?.videos)) {
+        throw new Error('Invalid video response');
+      }
       const videos = json.data.videos;
 
       allVideos = allVideos.concat(videos);
@@ -69,6 +72,6 @@ export async function fetchVideos() {
     return allVideos;
   } catch (error) {
     console.error('Error when fetching videos:', error);
-    return [];
+    throw error;
   }
 }

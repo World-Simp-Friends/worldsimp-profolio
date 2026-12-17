@@ -7,11 +7,19 @@ export default async function renderVideo(slug) {
     if (!video) {
         return `
         <div class="video-not-found">
-            <h2 data-i18n="missing">Video not found...</h2>
+            <h1 class="title" data-i18n="missing">Video not found...</h1>
         </div>`;
     }
 
     
+    if (video.thumbnail?.url) {
+        const image = name => document.querySelector('meta[property="og:image' + name + '"]');
+        image('').content = video.thumbnail.url;
+        image(':alt').content = video.title;
+        image(':width').content = '640';
+        image(':height').content = '360';
+    }
+
     function isGraphAssetImage(url) {
         return typeof url === "string" && url.includes("graphassets.com");
     }
@@ -51,7 +59,7 @@ export default async function renderVideo(slug) {
         <div class="wrapper">
             <div class="page">
                 <div>
-                    <p class="page__title" ${video.title ? '' : 'data-i18n="noTitle"'}>${video.title || "No title"}</p>
+                    <h1 class="page__title" ${video.title ? '' : 'data-i18n="noTitle"'}>${video.title || "No title"}</h1>
                 </div>
                 <div class="page__heading">
                     <p class="page__artist" ${video.nameArtist ? '' : 'data-i18n="noArtist"'}>${video.nameArtist || "Unknown artist"}</p>
@@ -64,7 +72,7 @@ export default async function renderVideo(slug) {
 
                 <div class="page__about">
                     <div class="page__credit">
-                        <h1 class="page__credit__title" data-i18n="credit">CREDIT</h1>
+                        <h2 class="page__credit__title" data-i18n="credit">CREDIT</h2>
                         <div class="page__credit__html">
                         ${
                             video.descCredit ? video.descCredit
@@ -77,7 +85,7 @@ export default async function renderVideo(slug) {
                     </div>
 
                     <div class="page__desc">
-                        <h1 class="page__desc__title" data-i18n="about">ABOUT</h1>
+                        <h2 class="page__desc__title" data-i18n="about">ABOUT</h2>
                         <div class="page__desc__html">
                         ${
                             video.descAbout ? video.descAbout
