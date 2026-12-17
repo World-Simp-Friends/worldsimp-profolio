@@ -160,10 +160,19 @@ h2 em,.colophon em {
 .about-copy .textlink {margin-top:2em}
 .about-frame {display:grid;grid-template-columns:10% 29% 3% 58%;grid-template-rows:auto auto;align-items:start}
 .wide-shot {object-position:80% center;grid-area:1 / 2 / 2 / 5;aspect-ratio:1.35;object-fit:cover}
-.close-up {object-fit:cover;object-position:51% center;aspect-ratio:2/3;grid-area:2 / 1 / 3 / 3;margin-top:-87%;box-shadow:0 0 0 clamp(6px,.65vw,14px) white}
+.close-up {object-fit:cover;object-position:51% center;aspect-ratio:2/3;grid-area:2 / 1 / 3 / 3;align-self:end;margin-top:-87%;box-shadow:0 0 0 clamp(6px,.65vw,14px) white}
 .about-frame figcaption {
   grid-area:2 / 4;margin:clamp(14px,1.6vw,28px) 0 0 .35em;
   font:640 clamp(19px,1.75vw,30px)/1.2 var(--title);letter-spacing:-.035em
+}
+.guest-credit {display:grid;gap:2px;margin-top:.75em}
+.guest-credit [data-i18n] {
+  font:620 clamp(10px,.46em,13px)/1.4 var(--title);
+  letter-spacing:.1em;text-transform:uppercase;color:#506078
+}
+.guest-name {
+  font:italic 400 1.5em/1 Instrument,Georgia,serif;
+  letter-spacing:-.025em;word-spacing:.09em;color:var(--blue)
 }
 
 /* Works */
