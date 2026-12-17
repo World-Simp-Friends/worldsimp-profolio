@@ -6,6 +6,23 @@ import {chromium} from 'playwright-core';
 const url = process.argv[2] || 'http://127.0.0.1:4176/';
 const browser = await chromium.launch({executablePath:process.env.BROWSER});
 
+// A row entering the viewport should travel exactly as far as the page.
+async function checkWorksScroll(page) {
+  const positions = await page.evaluate(async () => {
+    await document.fonts.ready;
+    const card = document.querySelector('.event');
+    const start = card.getBoundingClientRect().top + scrollY - innerHeight;
+    const positions = [];
+    for (const offset of [30, 100, 200, 30]) {
+      window.scrollTo({top:start + offset, behavior:'instant'});
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      positions.push(card.getBoundingClientRect().top + scrollY);
+    }
+    return positions;
+  });
+  assert(Math.max(...positions) - Math.min(...positions) < 1, 'Works card drifted during scrolling');
+}
+
 async function sample(page, deltas, interval = 0) {
   await page.evaluate(() => window.scrollTo({top:0, behavior:'instant'}));
   await page.waitForTimeout(200);
@@ -40,35 +57,31 @@ async function sample(page, deltas, interval = 0) {
 }
 
 try {
-  for (const reducedMotion of ['no-preference', 'reduce']) {
-    const page = await browser.newPage({viewport:{width:1440, height:900}, reducedMotion});
+  for (const [deviceScaleFactor, reducedMotion] of [[1,'no-preference'],[2,'no-preference'],[2,'reduce']]) {
+    const page = await browser.newPage({viewport:{width:1440, height:900}, deviceScaleFactor, reducedMotion});
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(url);
     await page.mouse.move(700, 410);
     await page.waitForTimeout(900);
-    const smooth = reducedMotion === 'no-preference';
-    if (smooth) await page.waitForSelector('html.lenis', {timeout:4000});
     const results = {
       continuous:await sample(page, Array(42).fill(120), 26),
+      burst:await sample(page, Array(6).fill(120)),
       notch:await sample(page, [120]),
       mixed:await sample(page, [120, 10]),
       fine:await sample(page, [4, 10, 28, 66, 50, 22, 5, 1]),
       reverse:await sample(page, [240, -50], 30)
     };
-    console.log(browser.version(), reducedMotion);
+    console.log(browser.version(), reducedMotion, 'DPR', deviceScaleFactor);
     console.table(results);
     assert.equal(results.continuous.y, 5040);
+    assert.equal(results.burst.y, 720);
     assert.equal(results.notch.y, 120);
     assert.equal(results.mixed.y, 130);
     assert.equal(results.fine.y, 186);
-    assert.equal(results.fine.intercepted, 0);
-    if (smooth) {
-      assert(results.notch.updates > 1);
-      assert.equal(results.reverse.y, results.reverse.start - 50);
-    } else {
-      for (const result of Object.values(results)) assert.equal(result.intercepted, 0);
-    }
+    assert.equal(results.reverse.y, 190);
+    for (const result of Object.values(results)) assert.equal(result.intercepted, 0);
+    await checkWorksScroll(page);
     assert.deepEqual(errors, []);
     await page.close();
   }

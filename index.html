@@ -33,10 +33,10 @@
   <link rel="icon" href="assets/imgs/favicon/favicon-32x32.png">
   <link rel="preload" as="font" crossorigin href="assets/fonts/archivo-latin-standard-normal.woff2" type="font/woff2">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="css/portfolio.css?v=6">
+  <link rel="stylesheet" href="css/portfolio.css?v=6-motion">
   <script src="js/i18n.js?v=3" defer></script>
   <script src="js/events.js?v=3" defer></script>
-  <script src="js/portfolio.js?v=5" defer></script>
+  <script src="js/portfolio.js?v=5-motion" defer></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
@@ -87,7 +87,7 @@
     </section>
     <section class="about block" id="about">
       <div class="about-copy">
-        <h2 data-i18n="aboutHeading">About <em>us</em></h2>
+        <h2 class="reveal"><span data-i18n="aboutHeading">About <em>us</em></span></h2>
         <p data-i18n="intro">World Simp &amp; Friends là một tập thể sáng tạo tại Việt Nam, hình thành từ cộng đồng fan anime và VTuber.</p>
         <p data-i18n="approach">Tụi mình cùng các nhóm fan tổ chức những buổi offline và suất chiếu riêng. Mỗi cộng đồng có gu thẩm mỹ, cách nói chuyện và những câu đùa riêng. Đó là chất liệu để tụi mình viết kịch bản, thiết kế không gian và làm ấn phẩm cho từng chương trình.</p>
         <p data-i18n="community">Tụi mình muốn mở rộng cơ hội để fan cùng làm sự kiện. Một người đến dự buổi offline lần này có thể là người vẽ poster, dẫn chương trình hay đứng ra tổ chức buổi tiếp theo.</p>
@@ -96,7 +96,9 @@
       </div>
       <figure class="about-frame">
         <img class="wide-shot" src="assets/portfolio/lobby.webp" data-alt="lobby" alt="Bảng chào Yến Hội Ma Nữ ở sảnh rạp" width="1600" height="1067" loading="lazy">
-        <img class="close-up" src="assets/portfolio/portrait.webp" data-alt="portrait" decoding="async" srcset="assets/previews/portrait.webp 740w, assets/portfolio/portrait.webp 1400w" sizes="(max-width: 900px) 36vw, 20vw" alt="Ami Nori cosplay Madoka ở sảnh rạp" width="1400" height="2100" loading="lazy">
+        <div class="close-up reveal">
+          <img src="assets/portfolio/portrait.webp" data-alt="portrait" decoding="async" srcset="assets/previews/portrait.webp 740w, assets/portfolio/portrait.webp 1400w" sizes="(max-width: 900px) 36vw, 20vw" alt="Ami Nori cosplay Madoka ở sảnh rạp" width="1400" height="2100" loading="lazy">
+        </div>
         <figcaption>
           Yến Hội Ma Nữ
           <span class="event-meta"><span>Gò Vấp</span> <time class="date" datetime="2026-12-12">12.12.2026</time></span>
@@ -109,7 +111,7 @@
     </section>
     <section id="works" class="block" aria-labelledby="works-title">
       <header class="section-bar">
-        <h2 id="works-title" data-i18n="works">Works<sup id="total" aria-live="polite"></sup></h2>
+        <h2 class="reveal" id="works-title"><span data-i18n="works">Works<sup id="total" aria-live="polite"></sup></span></h2>
         <div class="years" role="group" data-aria-label="filter" aria-label="Lọc sự kiện theo năm"></div>
       </header>
       <div class="events-grid" id="event-list"></div>
@@ -129,7 +131,7 @@
     <section id="network" class="directory" aria-labelledby="network-title">
       <header class="network-cover">
         <img src="assets/portfolio/foyer.webp" data-alt="foyer" decoding="async" loading="lazy" alt="Các bạn fan đến nhận vé và quà ở sảnh">
-        <h2 id="network-title" data-i18n="networkHeading">Our <em>network</em></h2>
+        <h2 class="reveal" id="network-title"><span data-i18n="networkHeading">Our <em>network</em></span></h2>
       </header>
       <div class="communities">
         <article>
@@ -187,7 +189,7 @@
       </div>
     </section>
     <section id="partners" class="block directory" aria-labelledby="partners-title">
-      <h2 id="partners-title" data-i18n="partnersHeading">Our <em>partners</em></h2>
+      <h2 class="reveal" id="partners-title"><span data-i18n="partnersHeading">Our <em>partners</em></span></h2>
       <div class="logo-strip">
         <ul class="logos" data-aria-label="logos" aria-label="Đối tác trên cổng vé">
           <li><img src="assets/partners/beta-cinemas.webp" alt="Beta Cinemas" loading="lazy" decoding="async"></li>
@@ -245,7 +247,7 @@
   </main>
   <footer id="contact" class="block">
     <div class="contact-row">
-      <h2 data-i18n="contact">Contact</h2>
+      <h2 class="reveal"><span data-i18n="contact">Contact</span></h2>
       <a href="#top" class="up" data-aria-label="toTop" aria-label="Lên đầu trang"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
     <a class="email" href="mailto:admin@worldsimp.com">admin@worldsimp.com <svg><use href="#out"/></svg></a>
@@ -253,7 +255,9 @@
       <span>© World Simp &amp; Friends</span>
       <a href="https://www.facebook.com/worldsimp235" target="_blank" rel="noopener">Facebook <svg><use href="#out"/></svg></a>
     </div>
-    <img class="colophon" src="assets/portfolio/together-we-simp.svg" width="1107" height="85" lang="en" alt="#Together We Simp!">
+    <div class="colophon reveal">
+      <img src="assets/portfolio/together-we-simp.svg" width="1107" height="85" lang="en" alt="#Together We Simp!">
+    </div>
   </footer>
   <dialog aria-labelledby="title" aria-describedby="story-copy">
     <div class="dialog-head">

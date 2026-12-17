@@ -2,11 +2,26 @@
 
 ## Lựa chọn
 
-Dùng [Lenis 1.3.31](https://github.com/darkroomengineering/lenis/tree/v1.3.31) với thời gian giảm tốc 100 ms. Cuộn mặc định phản hồi nhanh nhất trong thử nghiệm. Lenis 100 ms làm mượt từng nấc, dừng sớm hơn bản 140 ms và giữ đủ quãng đường khi lăn mạnh rồi nhẹ. Bản tự viết đã sửa lỗi quãng đường nhưng có những khoảng ngắt dài hơn khi lăn liên tục.
+Trình duyệt xử lý trực tiếp chuột, bàn di và cảm ứng. Khi bấm liên kết chuyển mục, trang vẫn cuộn có chuyển động và dừng ngay nếu người xem tự cuộn.
 
-Trang tải bản ES module từ `js/vendor/lenis/` khi con trỏ chính có độ chính xác cao và người dùng cho phép chuyển động. Nếu tải thất bại, trang vẫn cuộn được. Khi nâng phiên bản, lấy bản `dist/lenis.mjs` cùng giấy phép MIT từ gói npm và cập nhật đường dẫn import. Bản đang dùng bỏ dòng tham chiếu source map.
+Trong một phép thử trên Chromium 151 headless ở 1440 × 900 với DPR 2, sáu lệnh Playwright `mouse.wheel(0, 120)` liên tiếp đưa trang đi 360 px khi Lenis xử lý và 720 px khi trình duyệt xử lý. Sau khi bỏ lớp xử lý wheel, cùng bài thử đạt 720 px ở cả DPR 1 và 2. Đây là số đo quãng đường trong mô phỏng. Cần dùng thiết bị thực để đánh giá cảm giác cuộn.
 
-## Kết quả
+## Đo riêng đoạn Works
+
+Trước đây, mỗi card dịch lên 10 px và tăng độ đậm từ 65% đến 100% trong 42% đầu khung hình đi vào màn hình. Khi cuộn ngược, hiệu ứng chạy ngược theo. Bản hiện tại giữ các hàng đứng yên trong lưới. Hiệu ứng khi đổi năm, rê chuột và mở sự kiện vẫn hoạt động.
+
+Đo trên Chromium 151 headless, DPR 2. Dùng `Input.synthesizeScrollGesture` từ khi 56 px đầu của Works xuất hiện đến gần cuối mục. So sánh cùng trang với hiệu ứng `card-entry` bật và tắt, đảo thứ tự giữa các lượt. Ảnh card đã tải trước khi cuộn. Bảng ghi trung vị số bản ghi `DroppedFrame` trong trace của ba lượt cho mỗi cấu hình.
+
+| Khung nhìn và thao tác | Lần qua Works | Bật | Tắt |
+| --- | --- | ---: | ---: |
+| 1440 × 900, chuột 2050 px/s | Đầu | 10 | 5 |
+| 1440 × 900, chuột 2050 px/s | Lặp lại | 6 | 0 |
+| 390 × 844, cảm ứng 1670 px/s | Đầu | 10 | 6 |
+| 390 × 844, cảm ứng 1670 px/s | Lặp lại | 6 | 0 |
+
+Trong phép thử riêng, trì hoãn tải ảnh xem trước đến 160 ms sau khi bắt đầu cuộn vẫn cho cùng xu hướng. Các bản ghi có thể bao gồm khung chỉ cập nhật một phần (`hasPartialUpdate`). Khi tắt toàn bộ hiệu ứng CSS trong một lượt desktop riêng, lần đầu vẫn còn 4 bản ghi cập nhật một phần. Số liệu mô phỏng này không đo trực tiếp số lần người dùng thấy giật trên màn hình thật.
+
+## Kết quả thử nghiệm trước khi chuyển sang cuộn mặc định
 
 Trung vị 3 lượt cho mỗi cấu hình trên Brave 158 chạy headless, khung nhìn 1440 × 900, DPR 1. Bài đo một nấc dùng 120 px. Hai cột thời gian tính từ lúc phát sự kiện wheel đến sự kiện scroll đầu và cuối. Giá trị này không đo được thời gian từ thiết bị vật lý tới khi màn hình hiển thị.
 
@@ -39,8 +54,8 @@ Hiệu ứng hover từng kích hoạt cả khi con trỏ đứng yên. Card cò
 
 ## Những điểm cần kiểm tra khi đổi giao diện
 
-- Chuột và bàn di cùng phát [sự kiện wheel](https://developer.mozilla.org/en-US/docs/Web/API/Element/wheel_event). Code dựa vào tín hiệu đầu chuỗi để chọn cách cuộn. Có thể nhận diện sai với chuột độ phân giải cao hoặc cú vuốt nhanh. Kiểm tra thêm bằng thiết bị thật.
-- Trong Works, giữ yên con trỏ và lăn qua nhiều hàng. Ảnh chỉ phóng khi chủ động rê chuột trên card. Trên trình duyệt có View Timeline, card hiện theo vị trí trong màn hình. Trình duyệt khác hiện card ngay.
+- Chuột và bàn di cùng phát [sự kiện wheel](https://developer.mozilla.org/en-US/docs/Web/API/Element/wheel_event). Kiểm tra cả hai thiết bị và giữ sự kiện này ở chế độ thụ động khi theo dõi thao tác.
+- Trong Works, giữ yên con trỏ và lăn qua nhiều hàng. Ảnh chỉ phóng khi chủ động rê chuột trên card. Hàm `checkWorksScroll` trong bài kiểm tra bên dưới xác nhận vị trí card so với trang không trôi khi cuộn xuống rồi cuộn ngược.
 - Mở popup, cuộn nội dung, đóng rồi đổi chiều cuộn trên trang. Thử phím End, liên kết chuyển mục, nút quay lại và chế độ giảm chuyển động.
 - Thử cuộn trên máy có bàn di và màn hình tần số quét cao. Trình duyệt có thể phải chờ JavaScript khi một listener có quyền hủy thao tác cuộn. So sánh với chế độ giảm chuyển động để phát hiện khác biệt.
 
@@ -56,4 +71,4 @@ BROWSER="/Applications/Brave Browser.app/Contents/MacOS/Brave Browser" \
   node "$tmp/scroll-benchmark.mjs" http://127.0.0.1:4176/
 ```
 
-Script kiểm tra bản hiện tại với hai chế độ chuyển động. Các cấu hình thử nghiệm trong bảng được chạy riêng trên bản local. Để đối chiếu chi phí vẽ, ghi Performance trace trong DevTools khi cuộn từ đầu đến cuối trang, giữ cùng kích thước màn hình và vị trí con trỏ.
+Script kiểm tra quãng đường và xác nhận trang không chặn sự kiện wheel ở DPR 1, DPR 2 và chế độ giảm chuyển động ở DPR 2. Các cấu hình thử nghiệm trong bảng được chạy riêng trên bản local. Để đối chiếu chi phí vẽ, ghi Performance trace trong DevTools khi cuộn từ đầu đến cuối trang, giữ cùng kích thước màn hình và vị trí con trỏ.

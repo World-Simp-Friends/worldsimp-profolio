@@ -141,64 +141,7 @@ function trackYearSelection(group) {
   return align;
 }
 
-// Classify only the start of each gesture. Switching to native mid-gesture
-// would throw away the remaining distance when the last delta is small.
-function setupWheelScroll() {
-  const enabled = matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)');
-  let engine, smooth;
-  let last = -Infinity;
-
-  function interrupt() {
-    last = -Infinity;
-    if (engine?.isScrolling === 'smooth') engine.reset();
-  }
-
-  function wheel({event, deltaX, deltaY}) {
-    if (event.type !== 'wheel') return false;
-    if (!event.cancelable || event.defaultPrevented || event.ctrlKey || event.metaKey ||
-        event.altKey || event.shiftKey || event.deltaMode === WheelEvent.DOM_DELTA_PAGE ||
-        dialog.open || event.target.closest?.('.mast nav.open, #language-options, input, textarea, select, [contenteditable]')) {
-      interrupt();
-      return false;
-    }
-
-    // Trackpads and mice share the wheel API. Prefer native scrolling for
-    // gestures starting with fine, fractional or two-axis movement.
-    if (event.timeStamp - last > 180) {
-      smooth = !deltaX && (event.deltaMode === WheelEvent.DOM_DELTA_LINE ||
-        (Math.abs(deltaY) >= 24 && Number.isInteger(deltaY)));
-    }
-    last = event.timeStamp;
-    if (!smooth || !deltaY || deltaX) return false;
-    if (engine.isScrolling === 'smooth' && (engine.targetScroll - engine.animatedScroll) * deltaY < 0) {
-      engine.reset();
-    }
-    return true;
-  }
-
-  async function sync() {
-    interrupt();
-    engine?.destroy();
-    engine = null;
-    if (!enabled.matches) return;
-    const module = await import('./vendor/lenis/lenis-1.3.31.js').catch(() => null);
-    if (!module || !enabled.matches || engine) return;
-    const Lenis = module.default;
-    engine = new Lenis({
-      autoRaf:true,
-      duration:.1,
-      easing:t => 1 - (1 - t) ** 3,
-      virtualScroll:wheel
-    });
-  }
-
-  enabled.addEventListener('change', sync);
-  sync();
-  for (const type of ['pointerdown','touchstart','keydown','popstate','pagehide','blur']) {
-    window.addEventListener(type, interrupt, {passive:true});
-  }
-}
-
+// Wheel and touch scrolling stay native. Only explicit section links animate.
 function setupNavigation() {
   const links = [...navigation.children];
   const sections = links.map(link => $(link.hash));
@@ -335,7 +278,7 @@ function setupWorks() {
   const running = new Map();
   function move(card, start, delay = 0) {
     const animation = card.animate([start, {opacity:1, transform:'none'}],
-      {duration:340, delay, easing:easeOut, fill:'backwards'});
+      {duration:320, delay, easing:easeOut, fill:'backwards'});
     running.set(card, animation);
     animation.onfinish = () => {
       if (running.get(card) === animation) running.delete(card);
@@ -437,6 +380,29 @@ function setupWorks() {
   }
   document.addEventListener('localechange', translateCards);
   translateCards();
+}
+
+// Each entrance runs once. Leave the static markup visible without motion or JS.
+function setupReveals() {
+  if (motion.matches || !('IntersectionObserver' in window)) return;
+  const targets = document.querySelectorAll('.reveal, .communities article + article, .partners a');
+  // Avoid playing the whole transition while only the first pixel is visible.
+  const threshold = .15;
+  const observer = new IntersectionObserver(entries => {
+    for (const {target, intersectionRatio} of entries) {
+      if (intersectionRatio < threshold) continue;
+      observer.unobserve(target);
+      target.classList.remove('awaiting');
+    }
+  }, {threshold});
+  for (const target of targets) {
+    target.classList.add('awaiting');
+    observer.observe(target);
+  }
+  motion.addEventListener('change', () => {
+    observer.disconnect();
+    for (const target of targets) target.classList.remove('awaiting');
+  }, {once:true});
 }
 
 function setupPartners() {
@@ -775,13 +741,13 @@ $('.copy-link').onclick = async () => {
   }, 2400);
 };
 setupLanguage();
-setupWheelScroll();
 if (mediaPage) {
   mast.classList.add('solid');
   import('./media.js');
 } else {
   setupWorks();
   setupNavigation();
+  setupReveals();
   setupPartners();
   window.addEventListener('popstate', () => {
     // The list stayed in place behind the dialog. Don't reapply the initial #works

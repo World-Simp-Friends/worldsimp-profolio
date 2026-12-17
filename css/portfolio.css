@@ -8,6 +8,9 @@
   --title: 'Archivo Variable', Arial, sans-serif;
   --nav: clamp(76px, 6.2vw, 110px);
   --settle:cubic-bezier(.22,.75,.2,1);
+  --reveal-ease:cubic-bezier(.16,1,.3,1);
+  --reveal-time:550ms;
+  --arrow-time:220ms;
   font-family: 'Be Vietnam Pro', sans-serif;
   color: var(--ink);
   background: white;
@@ -80,9 +83,6 @@ h1 em {font:italic 400 1.15em/.74 Instrument,Georgia,serif;letter-spacing:-.03em
     .opening {view-timeline-name:--cover}
     .opening > img {animation:cover-exit linear both;animation-timeline:--cover;animation-range:exit}
     @keyframes cover-exit {to {transform:translateY(8%)}}
-    .about-frame {view-timeline-name:--about}
-    .close-up {animation:place-print linear both;animation-timeline:--about;animation-range:entry 20% entry 95%}
-    @keyframes place-print {from {transform:translateY(9%)}}
   }
 }
 .continue {
@@ -140,11 +140,20 @@ h2 em {
   font:italic 400 1.17em/.9 Instrument,Georgia,serif;
   color:var(--blue);letter-spacing:-.035em
 }
+/* Keep the mask stationary. Leave room for italic overhangs and descenders. */
+.reveal > span {display:block}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .reveal {overflow:clip}
+  h2.reveal {overflow-clip-margin:.12em}
+  .reveal.awaiting > * {translate:0 120%}
+  .close-up.awaiting img {translate:0 clamp(16px,1.5vw,24px)}
+  .reveal:not(.awaiting) > * {transition:translate var(--reveal-time) var(--reveal-ease)}
+}
 .textlink {
   display:flex;align-items:center;gap:24px;width:fit-content;min-height:44px;
   border-bottom:1px solid;font-size:14px;font-weight:600
 }
-.textlink svg,.event svg,.email svg,.up svg {transition:transform .25s}
+.textlink svg,.event svg,.email svg,.up svg {transition:transform var(--arrow-time) var(--settle)}
 .textlink:hover svg {transform:translateX(5px)}
 .textlink:hover,.socials a:hover,.event:focus-visible h3 {color:var(--blue)}
 .about {display:grid;grid-template-columns:38fr 53fr;align-items:center;gap:9%}
@@ -160,7 +169,11 @@ h2 em {
 .about-copy .textlink {margin-top:2em}
 .about-frame {display:grid;grid-template-columns:10% 29% 3% 58%;grid-template-rows:auto auto;align-items:start}
 .wide-shot {object-position:80% center;grid-area:1 / 2 / 2 / 5;aspect-ratio:1.35;object-fit:cover}
-.close-up {object-fit:cover;object-position:51% center;aspect-ratio:2/3;grid-area:2 / 1 / 3 / 3;align-self:end;margin-top:-87%;box-shadow:0 0 0 clamp(6px,.65vw,14px) white}
+.close-up {
+  --reveal-time:500ms;
+  grid-area:2 / 1 / 3 / 3;align-self:end;margin-top:-87%;
+  background:white;box-shadow:0 0 0 clamp(6px,.65vw,14px) white
+}
 .about-frame figcaption {
   grid-area:2 / 4;margin:clamp(14px,1.6vw,28px) 0 0 .35em;
   font:640 clamp(19px,1.75vw,30px)/1.2 var(--title);letter-spacing:-.035em
@@ -202,26 +215,17 @@ h2 em {
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
   gap:clamp(44px,4.3vw,80px) clamp(24px,2.3vw,46px)
 }
+/* Keep rows fixed to the grid during scrolling. Only year filtering moves cards. */
 .event {display:block;align-self:start}
-@supports (animation-timeline:view()) {
-  @media(prefers-reduced-motion:no-preference) {
-    /* Tie the entrance to visibility so a fast pass never queues row animations. */
-    .event:not(:focus-within) {
-      animation:card-entry linear backwards;animation-timeline:view();
-      animation-range:entry 0% entry 42%
-    }
-    @keyframes card-entry {from {opacity:.35;transform:translateY(12px)} to {opacity:1;transform:none}}
-  }
-}
 .banner {display:block;aspect-ratio:8/5;background:var(--paper);overflow:hidden}
-.banner img {height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.22,.75,.2,1)}
+.banner img {height:100%;object-fit:cover;transition:transform .45s var(--settle)}
 .event:is([href="#work/offline-ha-noi-2023"],[href="#work/offline-hcm-2023"]) img {object-position:left center}
 .event:is([href="#work/bang-dream-and-chill"],[href="#work/offline-da-nang-2024"]) img {object-position:center top}
 .event h3 {
   display:flex;align-items:flex-start;justify-content:space-between;gap:16px;
   margin:clamp(16px,1.35vw,25px) 0 0;
   font:650 clamp(19px,1.65vw,30px)/1.18 var(--title);letter-spacing:-.032em;
-  text-wrap:balance;transition:color .25s
+  text-wrap:balance;transition:color .18s
 }
 .event h3 svg {width:.9em;height:.9em;stroke-width:1.5;margin-top:.1em}
 .event-meta {
@@ -233,7 +237,7 @@ h2 em {
 .email svg {width:.8em;height:.8em;stroke-width:1.5}
 .event:focus-visible svg,.email:hover svg {transform:translate(3px,-3px)}
 @media(hover:hover) and (pointer:fine) {
-  .event.pointed:hover h3 {color:var(--blue);transition:color .14s}
+  .event.pointed:hover h3 {color:var(--blue)}
   .event.pointed:hover svg {transform:translate(3px,-3px);transition-delay:.05s}
   .event.pointed:hover .banner img {transform:scale(1.035);transition-delay:.05s}
 }
@@ -301,9 +305,9 @@ h2 em {
   @media(prefers-reduced-motion:no-preference) {
     .network-cover {view-timeline-name:--network}
     .network-cover img {
-      height:108%;animation:foyer-pan linear both;animation-timeline:--network
+      height:104%;animation:foyer-pan linear both;animation-timeline:--network
     }
-    @keyframes foyer-pan {from {transform:translateY(-7.4%)} to {transform:translateY(0)}}
+    @keyframes foyer-pan {from {transform:translateY(-3.8%)} to {transform:translateY(0)}}
   }
 }
 .communities {
@@ -315,8 +319,19 @@ h2 em {
   align-items:center;gap:5px clamp(16px,1.65vw,32px);
   padding:clamp(18px,1.65vw,32px) 0
 }
-.communities article+article {border-top:1px solid #0e1b3026}
-.partners a {border-top:1px solid #c5d5e6}
+.communities article+article {--rule:#0e1b3026}
+.partners a {--rule:#c5d5e6}
+.communities article+article,.partners a {border-top:1px solid transparent}
+:is(.communities article+article,.partners a)::before {
+  content:"";position:absolute;inset:-1px 0 auto;height:1px;
+  background:var(--rule);pointer-events:none;transform-origin:left
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  :is(.communities article+article,.partners a).awaiting::before {transform:scaleX(0)}
+  :is(.communities article+article,.partners a):not(.awaiting)::before {
+    transition:transform .4s var(--settle)
+  }
+}
 .communities img,.partners img {
   grid-row:1 / 3;width:clamp(60px,5.35vw,104px);aspect-ratio:1;
   object-fit:cover;border-radius:50%;background:white;transition:transform .35s
@@ -328,7 +343,7 @@ h2 em {
 .network-arrow {
   grid-area:1 / 3 / 3;pointer-events:none;
   width:clamp(20px,1.7vw,30px);height:auto;aspect-ratio:1;stroke-width:1.45;
-  transition:transform .25s,color .2s
+  transition:transform var(--arrow-time) var(--settle),color .18s
 }
 .socials {--pad:9px;align-self:start;flex-wrap:wrap;gap:0 4px;margin:-9px 0 -10px calc(-1 * var(--pad))}
 .socials a {justify-content:center;padding-inline:var(--pad);min-width:44px;min-height:44px}
@@ -353,7 +368,7 @@ h2 em {
   color:var(--blue);transform:translate(3px,-3px)
 }
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-  .communities article:has(a:first-child:hover) img,.partners a:hover img {transform:scale(1.06)}
+  .communities article:has(a:first-child:hover) img,.partners a:hover img {transform:scale(1.03)}
 }
 #partners {padding-block:clamp(62px,7.4vw,140px)}
 #partners-title em {margin-left:.1em}
@@ -655,7 +670,7 @@ dialog.expanded :is(.work-number span,.copy-link:hover,.copy-link.copied,.galler
 @media(prefers-reduced-motion:no-preference) {
   /* Let the photo clear the text column before bringing the copy back. */
   dialog:not(.expanded):has(> .zoom-photo) :is(.brief,.when) {animation:fade-in .16s .1s backwards}
-  :is(.ticket,.close,.up,.menu,.copy-link,.years button):active {scale:.96;transition-duration:80ms}
+  :is(.ticket,.close,.up,.menu,.copy-link,.years button):active {scale:.96;transition-duration:100ms}
   :is(.ticket,.foot a):focus-visible svg {translate:3px -3px}
   .continue:focus-visible svg {translate:0 4px}
   .back-work:is(:focus-visible,:active) svg {translate:-4px 0}
@@ -673,9 +688,9 @@ dialog.expanded :is(.work-number span,.copy-link:hover,.copy-link.copied,.galler
  :root[data-photo] .brief {view-transition-name:event-copy}
 }
 :root[data-photo]::view-transition-group(event-photo) {
-  z-index:2;animation-duration:480ms;animation-timing-function:cubic-bezier(.23,.77,.18,1)
+  z-index:2;animation-duration:400ms;animation-timing-function:var(--settle)
 }
-:root[data-photo="close"]::view-transition-group(event-photo) {animation-duration:365ms}
+:root[data-photo="close"]::view-transition-group(event-photo) {animation-duration:300ms}
 :root[data-photo]::view-transition-old(event-photo),
 :root[data-photo]::view-transition-new(event-photo) {
   height:100%;object-fit:cover;animation:none;mix-blend-mode:normal
@@ -686,7 +701,7 @@ dialog.expanded :is(.work-number span,.copy-link:hover,.copy-link.copied,.galler
 :root[data-photo]::view-transition-new(root) {animation:fade-in .16s ease-out both}
 :root[data-photo="close"]::view-transition-new(root) {animation-delay:45ms}
 :root[data-photo]::view-transition-new(event-copy) {
-  animation:copy-in .32s .15s cubic-bezier(.2,.65,.2,1) both
+  animation:copy-in .28s .12s var(--settle) both
 }
 :root[data-photo]::view-transition-old(event-copy) {animation:fade-in .14s reverse both}
 @keyframes copy-in {from {opacity:0;transform:translateY(12px)}}
