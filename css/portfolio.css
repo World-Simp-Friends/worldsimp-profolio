@@ -136,7 +136,7 @@ html:has(dialog[open]) {overflow:hidden}
 }
 .block {padding:var(--space) var(--inset)}
 h2 {font:625 clamp(60px,7.4vw,132px)/1 var(--title);letter-spacing:-.06em}
-h2 em,.colophon em {
+h2 em {
   font:italic 400 1.17em/.9 Instrument,Georgia,serif;
   color:var(--blue);letter-spacing:-.035em
 }
@@ -399,11 +399,7 @@ footer h2 {font:italic 400 clamp(36px,4vw,80px)/1 Instrument,Georgia,serif;lette
 .foot a {gap:8px;min-height:44px}
 .foot svg {width:1em;height:1em}
 footer a:hover {color:var(--sky)}
-.colophon {
-  font:615 min(9.24vw,157px)/1 var(--title);letter-spacing:-.07em;word-spacing:.04em;
-  white-space:nowrap;text-align:center;margin-top:3.2vw
-}
-.colophon em {color:#8bdeff}
+.colophon {margin:4.5vw auto 1.2vw}
 
 @media(max-width:1100px) {
  :root {--inset:5vw}
@@ -424,7 +420,6 @@ footer a:hover {color:var(--sky)}
  .about-frame .event-meta {margin-top:.35em;gap:8px;font-size:12px}
  #network {grid-template-columns:42% 58%}
  .network-cover h2 {font-size:7.5vw}
- .colophon {font-size:9.6vw}
 }
 @media(max-width:760px) {
  :root {--inset:6vw;--space:clamp(62px,15vw,98px)}
@@ -457,7 +452,6 @@ footer a:hover {color:var(--sky)}
  .email {font-size:7vw}
  .foot {flex-wrap:wrap;gap:0 12px;padding-block:8px;margin-top:8vw}
  .foot a {gap:4px}
- .colophon {font-size:9.55vw}
 }
 @media(max-width:510px) {
  .logo-strip {--visible:2}
