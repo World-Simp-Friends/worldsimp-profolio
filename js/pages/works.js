@@ -12,7 +12,7 @@ export default async function () {
       <article class="work">
         <div class="work__wrapper">
           <p class="work__class">${video.category.visibility}</p>
-          <p class="work__genre">${video.category.name}</p>
+          <p class="work__genre" data-i18n="${video.category.name.replaceAll('"', '&quot;')}"></p>
         </div>
         <a href="/video/${video.slug}${i18n.locale === 'vi' ? '' : '?lang=' + i18n.locale}" data-route="video" data-slug="${video.slug}" class="work__link">
           <div class="work__link__wrapper">

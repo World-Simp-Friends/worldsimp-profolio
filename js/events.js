@@ -8,7 +8,7 @@ const events = [
     "city": "Hà Nội & TP.HCM",
     "category": "Madoka Magica",
     "photo": "/assets/imgs/yen-hoi-ma-nu-2026.webp",
-    "brief": "WS&F và Madoka Magica VN Fanpage cùng tổ chức hai suất chiếu Walpurgisnacht: Rising tại Lotte Cinema Gò Vấp và BHD Star Phạm Ngọc Thạch. Từ lời mời trên chiếc điện thoại mô phỏng đến bộ quà tại rạp, mỗi chi tiết đều gắn với thế giới Madoka Magica.",
+    "brief": "WS&F và Madoka Magica VN Fanpage cùng tổ chức hai suất chiếu Walpurgisnacht: Rising tại Lotte Cinema Gò Vấp và BHD Star Phạm Ngọc Thạch. Từ lời mời trên chiếc điện thoại mô phỏng đến quà tặng tại rạp, mỗi chi tiết đều gắn với thế giới Madoka Magica.",
     "role": "Đồng tổ chức, ấn phẩm và website",
     "duration": "4 giờ",
     "attendees": "600+",
@@ -48,7 +48,7 @@ const events = [
     "city": "Hà Nội & TP.HCM",
     "category": "Assassination Classroom",
     "photo": "/assets/imgs/lophocamsat.webp",
-    "brief": "Mười năm sau tập phim đầu tiên, khán giả Lớp Học Ám Sát hẹn nhau ở Lotte Gò Vấp và Lotte West Lake. Đây là lần đầu WS&F phối hợp cùng cộng đồng, đơn vị bản quyền và cụm rạp để tổ chức một buổi gặp mặt kết hợp chiếu phim.",
+    "brief": "Mười năm sau tập phim đầu tiên, khán giả Lớp Học Ám Sát hẹn nhau ở Lotte Gò Vấp và Lotte West Lake. Đây là lần đầu WS&F phối hợp cùng cộng đồng, đơn vị bản quyền và cụm rạp để tổ chức một buổi offline kết hợp chiếu phim.",
     "role": "Phối hợp tổ chức cùng cộng đồng Lớp Học Ám Sát",
     "attendees": "300+",
     "links": [
@@ -67,7 +67,7 @@ const events = [
     "city": "Color Fiesta 16",
     "category": "Hololive",
     "photo": "/assets/imgs/ollie-and-shiori.webp",
-    "brief": "Tại Color Fiesta 16 · Bản Sắc, người hâm mộ cùng gây quỹ và chuẩn bị ấn phẩm chào đón Kureiji Ollie và Shiori Novella trong lần đầu hai khách mời đến Việt Nam.",
+    "brief": "Tại Color Fiesta 16 · Bản Sắc, các fan cùng gây quỹ và chuẩn bị ấn phẩm chào đón Kureiji Ollie và Shiori Novella trong lần đầu hai khách mời đến Việt Nam.",
     "role": "Gây quỹ và thực hiện dự án cộng đồng",
     "links": [
       ["Album Facebook", "https://www.facebook.com/media/set/?set=a.122279677238240990&type=3"],
@@ -83,7 +83,7 @@ const events = [
     "category": "Hololive",
     "photo": "/assets/imgs/drivin-into-dream.webp",
     "brief": "Một ngày hội ngộ của fan Hololive tại Biblio Book Cafe, Hà Nội. Hơn 190 người tham gia chương trình kéo dài từ sáng đến tối với các hoạt động giao lưu của cộng đồng.",
-    "role": "Tổ chức chương trình và phát hành vé",
+    "role": "Tổ chức chương trình và bán vé",
     "attendees": "190+",
     "duration": "10 giờ",
     "links": [
@@ -101,7 +101,7 @@ const events = [
     "city": "Hà Nội",
     "category": "BanG Dream!",
     "photo": "/assets/imgs/bangdream.webp",
-    "brief": "Stellar Steps tổ chức buổi gặp mặt tại Học viện Tư pháp nhân dịp 10 năm BanG Dream! Người tham dự có thể chọn hạng vé và chỗ ngồi từ trước. WS&F phụ trách phần kỹ thuật bán vé và hỗ trợ hậu cần.",
+    "brief": "Stellar Steps tổ chức buổi offline tại Học viện Tư pháp nhân dịp 10 năm BanG Dream! Người tham dự có thể chọn hạng vé và chỗ ngồi từ trước. WS&F phụ trách phần kỹ thuật bán vé và hỗ trợ hậu cần.",
     "role": "Nền tảng vé và hậu cần cho Stellar Steps",
     "duration": "8 giờ",
     "links": [
@@ -119,7 +119,7 @@ const events = [
     "city": "Hà Nội",
     "category": "Hololive",
     "photo": "/assets/imgs/off-fan-fantasia.webp",
-    "brief": "Trong khuôn khổ Fantasia Cosplay Festival tại Hà Nội, WS&F tổ chức một buổi gặp mặt riêng để cộng đồng Hololive cùng giao lưu và chụp ảnh tại lễ hội.",
+    "brief": "Tại Fantasia Cosplay Festival ở Hà Nội, WS&F tổ chức một buổi offline để fan Hololive giao lưu và chụp ảnh cùng nhau.",
     "role": "Tổ chức hoạt động cộng đồng tại Fantasia",
     "duration": "8 giờ",
     "links": [
@@ -135,8 +135,8 @@ const events = [
     "category": "Hololive",
     "photo": "/assets/imgs/together-wesimp.webp",
     "useOriginal": true,
-    "brief": "Hơn 130 fan Hololive ở TP.HCM dành trọn một ngày cho Together, We Simp. WS&F tổ chức buổi gặp mặt và phụ trách khâu phát hành vé.",
-    "role": "Tổ chức chương trình và phát hành vé",
+    "brief": "Hơn 130 fan Hololive ở TP.HCM dành trọn một ngày cho Together, We Simp. WS&F tổ chức buổi offline và phụ trách bán vé.",
+    "role": "Tổ chức chương trình và bán vé",
     "attendees": "130+",
     "duration": "8 giờ",
     "links": [
@@ -167,7 +167,7 @@ const events = [
     "city": "Hà Nội & TP.HCM",
     "category": "Hololive",
     "photo": "/assets/imgs/offline-reunion-2024.webp",
-    "brief": "Lần đầu WS&F kết nối hai điểm cầu Hà Nội và TP.HCM trong cùng một ngày hội cuối năm. Hơn 300 fan Hololive cùng tham dự chương trình ở hai thành phố.",
+    "brief": "Lần đầu tiên, WS&F tổ chức một buổi offline cuối năm kết nối hai địa điểm tại Hà Nội và TP.HCM. Hơn 300 fan Hololive tham dự ở cả hai thành phố.",
     "role": "Điều phối chương trình tại hai thành phố",
     "attendees": "300+",
     "duration": "8 giờ",
@@ -184,7 +184,7 @@ const events = [
     "city": "TP.HCM",
     "category": "Hololive",
     "photo": "/assets/imgs/hobby-horizion-2024.webp",
-    "brief": "Tại Hobby Horizon 2024, WS&F cùng các bạn trong cộng đồng Hololive tạo một điểm hẹn cho fan giữa không gian triển lãm và lễ hội ở TP.HCM.",
+    "brief": "Tại Hobby Horizon 2024 ở TP.HCM, WS&F cùng cộng đồng Hololive chuẩn bị một điểm hẹn cho fan ngay trong khuôn viên fes.",
     "role": "Phối hợp tổ chức hoạt động tại Hobby Horizon",
     "duration": "8 giờ",
     "links": [
@@ -200,7 +200,7 @@ const events = [
     "category": "Hololive",
     "photo": "/assets/imgs/biggest-hcm-offline-2024.webp",
     "brief": "Trở lại TP.HCM sau lần gặp đầu tiên vào năm 2023, WS&F đón hơn 160 người tham dự chương trình offline riêng của cộng đồng Hololive.",
-    "role": "Tổ chức buổi gặp mặt tại TP.HCM",
+    "role": "Tổ chức buổi offline tại TP.HCM",
     "attendees": "160+",
     "duration": "8 giờ",
     "links": [
@@ -216,8 +216,8 @@ const events = [
     "city": "Đà Nẵng",
     "category": "Hololive",
     "photo": "/assets/imgs/danang-2024.webp",
-    "brief": "Đà Nẵng là điểm hẹn của 70 người hâm mộ trong mùa hè 2024. Chương trình đưa chuỗi offline của WS&F đến với cộng đồng ở miền Trung.",
-    "role": "Tổ chức buổi gặp mặt tại Đà Nẵng",
+    "brief": "Đà Nẵng là điểm hẹn của 70 fan Hololive trong mùa hè 2024. Chương trình đưa chuỗi offline của WS&F đến với cộng đồng ở miền Trung.",
+    "role": "Tổ chức buổi offline tại Đà Nẵng",
     "attendees": "70",
     "duration": "8 giờ",
     "links": [
@@ -234,7 +234,7 @@ const events = [
     "category": "Hololive",
     "photo": "/assets/imgs/first-hanoi-offline.webp",
     "brief": "Đêm Giáng sinh 2023 đánh dấu buổi offline Hololive đầu tiên của WS&F tại Hà Nội. Hơn 150 người tham gia, mở đầu chuỗi hoạt động của nhóm ở thủ đô.",
-    "role": "Tổ chức buổi gặp mặt tại Hà Nội",
+    "role": "Tổ chức buổi offline tại Hà Nội",
     "attendees": "150+",
     "duration": "8 giờ",
     "links": [
@@ -250,8 +250,8 @@ const events = [
     "category": "Hololive",
     "photo": "/assets/imgs/first-hcm-offline.webp",
     "useOriginal": true,
-    "brief": "Buổi offline đầu tiên của WS&F tại TP.HCM quy tụ hơn 150 người hâm mộ Hololive. Từ cuộc gặp này, nhóm tiếp tục tổ chức các chương trình tại Hà Nội và Đà Nẵng.",
-    "role": "Tổ chức buổi gặp mặt tại TP.HCM",
+    "brief": "Buổi offline đầu tiên của WS&F tại TP.HCM quy tụ hơn 150 fan Hololive. Từ cuộc gặp này, nhóm tiếp tục tổ chức các chương trình tại Hà Nội và Đà Nẵng.",
+    "role": "Tổ chức buổi offline tại TP.HCM",
     "attendees": "150+",
     "duration": "8 giờ",
     "links": [

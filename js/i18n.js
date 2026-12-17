@@ -20,30 +20,30 @@ const i18n = (() => {
     description: [
       'Tập thể sáng tạo tại Việt Nam. Khám phá các buổi fan screening, dự án cộng đồng, ấn phẩm và các đối tác cùng WS&F.',
       'Meet the creative collective behind fan screenings, community projects and printed artwork in Vietnam, and get to know our partners.',
-      'ベトナムのクリエイティブチーム、WS&F。ファン上映会やコミュニティ企画、印刷物の制作実績とパートナーをご紹介します。'
+      'ベトナムのクリエイティブチーム、WS&F。ファン向け上映会やコミュニティ企画、これまでの制作物やパートナーをご紹介します。'
     ],
     home: ['World Simp & Friends, trang chủ', 'World Simp & Friends home', 'World Simp & Friends ホーム'],
     menu: ['Menu', 'Menu', 'メニュー'],
     nav: ['Điều hướng chính', 'Main navigation', 'メインナビゲーション'],
     language: ['Ngôn ngữ', 'Language', '言語'],
     about: ['About', 'About', '私たちについて'],
-    works: ['Works', 'Works', '活動実績'],
-    network: ['Network', 'Network', 'ネットワーク'],
-    partners: ['Partners', 'Partners', 'パートナー'],
+    works: ['Works', 'Works', 'WORKS'],
+    network: ['Network', 'Network', 'NETWORK'],
+    partners: ['Partners', 'Partners', 'PARTNERS'],
     contact: ['Contact', 'Contact', 'お問い合わせ'],
     tickets: ['Mua vé', 'Ticketing', 'チケット'],
     scroll: ['Cuộn xuống', 'Scroll', 'スクロール'],
-    cover: ['Ảnh tập thể tại buổi gặp mặt Together, We Simp ở TP.HCM', 'Group photo at Together, We Simp in Ho Chi Minh City', 'ホーチミン市で開催した「Together, We Simp」の集合写真'],
+    cover: ['Ảnh tập thể tại buổi offline Together, We Simp ở TP.HCM', 'Group photo at Together, We Simp in Ho Chi Minh City', 'ホーチミン市で開催した「Together, We Simp」の集合写真'],
     aboutHeading: ['About |us', 'About |us', 'WS&F|について'],
-    networkHeading: ['Our |network', 'Our |network', 'ネットワーク'],
-    partnersHeading: ['Our |partners', 'Our |partners', 'パートナー'],
+    networkHeading: ['Our |network', 'Our |network', 'NETWORK'],
+    partnersHeading: ['Our |partners', 'Our |partners', 'PARTNERS'],
     intro: [
       'World Simp & Friends là một tập thể sáng tạo tại Việt Nam, hình thành từ cộng đồng fan anime và VTuber.',
       'World Simp & Friends is a creative collective that grew out of Vietnam’s anime and VTuber fan communities.',
       'World Simp & Friendsは、ベトナムのアニメ・VTuberファンのコミュニティから生まれたクリエイティブチームです。'
     ],
     approach: [
-      'Tụi mình cùng các nhóm fan tổ chức những buổi offline và suất chiếu riêng. Mỗi cộng đồng có gu thẩm mỹ, cách nói chuyện và những câu đùa riêng. Đó là chất liệu để tụi mình viết kịch bản, thiết kế không gian và làm ấn phẩm cho từng chương trình.',
+      'Tụi mình cùng các nhóm fan tổ chức các buổi offline và fan screening. Mỗi cộng đồng có gu thẩm mỹ, cách nói chuyện và những câu đùa riêng. Đó là chất liệu để tụi mình viết kịch bản, thiết kế không gian và làm ấn phẩm cho từng chương trình.',
       'We work with fan groups to put on meetups and private screenings. Each community has its own taste, vocabulary and inside jokes. Those details shape everything from the script and the venue layout to the artwork fans take home.',
       'ファングループと一緒に、オフ会や貸切上映会を企画しています。好きなデザインも、言葉づかいも、仲間内で通じるネタも、コミュニティごとに違います。そんな一つひとつを、当日の台本や会場づくり、配布物のデザインに取り入れています。'
     ],
@@ -60,7 +60,7 @@ const i18n = (() => {
     explore: ['Xem sự kiện', 'Explore our work', '活動実績を見る'],
     lobby: ['Bảng chào Yến Hội Ma Nữ ở sảnh rạp', 'Welcome sign for Yến Hội Ma Nữ in the cinema lobby', '映画館のロビーに設置した「Yến Hội Ma Nữ」のウェルカムボード'],
     portrait: ['Ami Nori cosplay Madoka ở sảnh rạp', 'Ami Nori cosplaying Madoka in the cinema lobby', '映画館のロビーでまどかのコスプレをしたAmi Nori'],
-    guestMC: ['MC khách mời', 'Guest MC', 'ゲストMC'],
+    guestMC: ['Guest MC', 'Guest MC', 'ゲストMC'],
     foyer: ['Các bạn fan đến nhận vé và quà ở sảnh', 'Fans collecting tickets and gifts in the lobby', 'ロビーでチケットと特典を受け取るファン'],
     logos: ['Đối tác trên cổng vé', 'Ticketing partners', 'チケットサイトのパートナー'],
     toTop: ['Lên đầu trang', 'Back to top', 'ページ上部へ'],
@@ -78,15 +78,15 @@ const i18n = (() => {
     browse: ['Chuyển sự kiện', 'Browse events', 'イベントを切り替える'],
     previous: ['Sự kiện trước', 'Previous event', '前のイベント'],
     next: ['Sự kiện tiếp', 'Next event', '次のイベント'],
-    role: ['Vai trò WS&F', 'WS&F’s role', 'WS&Fの役割'],
+    role: ['Vai trò WS&F', 'WS&F’s role', '担当内容'],
     attendance: ['Tham dự', 'Attendance', '参加者数'],
     duration: ['Thời lượng', 'Duration', '開催時間'],
     people: [' người', '', '人'],
     hours: [' giờ', ' hours', '時間'],
     libraryDescription: [
-      'Video âm nhạc, đồ họa chuyển động và trailer do World Simp & Friends thực hiện. Xem từng dự án và danh sách những người tham gia.',
+      'Khám phá các dự án MV, motion graphics và trailer của World Simp & Friends cùng đội ngũ thực hiện từng dự án.',
       'Browse music videos, motion graphics and trailers by World Simp & Friends, with project details and production credits.',
-      'World Simp & Friendsが手がけたミュージックビデオ、モーショングラフィックス、予告映像を、作品の紹介や制作クレジットとともにご覧いただけます。'
+      'World Simp & Friendsが手がけたMV、モーショングラフィックス、デビュー映像、PVを、作品の紹介や制作クレジットとともにご覧いただけます。'
     ],
     videos: ['Videos', 'Videos', '動画'],
     allVideos: ['← Tất cả video', '← All videos', '← 動画一覧'],
@@ -94,26 +94,27 @@ const i18n = (() => {
     loading: ['Đang tải…', 'Loading…', '読み込み中…'],
     loadError: ['Chưa tải được nội dung. Vui lòng thử lại sau.', 'Could not load this page. Please try again later.', '読み込めませんでした。しばらくしてからもう一度お試しください。'],
     noVideos: ['Chưa có video.', 'No videos yet.', '動画はまだありません。'],
-    videoHint: ['Chọn hình thu nhỏ để xem chi tiết.', 'Select a thumbnail for details.', 'サムネイルを選択すると詳細をご覧いただけます。'],
+    videoHint: ['Chọn thumbnail để xem chi tiết.', 'Select a thumbnail for details.', 'サムネイルを選択すると詳細をご覧いただけます。'],
     missing: ['Không tìm thấy video.', 'Video not found.', '動画が見つかりません。'],
     noMedia: ['Chưa có nội dung.', 'Media unavailable.', 'メディアがありません。'],
     noTitle: ['Chưa có tiêu đề', 'Untitled', 'タイトル未設定'],
     noArtist: ['Chưa rõ nghệ sĩ', 'Unknown artist', 'アーティスト不明'],
     pending: ['Đang cập nhật…', 'Coming soon…', '準備中…'],
+    videoAbout: ['About', 'About', '作品紹介'],
     credit: ['Credits', 'Credits', 'クレジット'],
     player: ['Trình phát YouTube', 'YouTube video player', 'YouTube 動画プレーヤー'],
-    'Motion Graphics': ['Đồ họa chuyển động', 'Motion graphics', 'モーショングラフィックス'],
-    'MusicVideos//MVs': ['Video âm nhạc', 'Music videos', 'ミュージックビデオ'],
-    'Graphics Design': ['Thiết kế đồ họa', 'Graphic design', 'グラフィックデザイン'],
-    'Debut//Trailer': ['Ra mắt và giới thiệu', 'Debuts and trailers', 'デビュー・予告編']
+    'Motion Graphics': ['Motion Graphics', 'Motion graphics', 'モーショングラフィックス'],
+    'MusicVideos//MVs': ['Music Video / MV', 'Music videos', 'MV'],
+    'Graphics Design': ['Graphic Design', 'Graphic design', 'グラフィックデザイン'],
+    'Debut//Trailer': ['Debut / Trailer', 'Debuts and trailers', 'デビュー映像・PV']
   };
 
   // Labels shared by events, keyed by their source value in events.js.
   const labels = {
-    'Fan screening': ['Suất chiếu riêng', 'Fan screening', 'ファン上映会'],
-    'Fan meeting': ['Gặp mặt fan', 'Fan meetup', 'オフ会'],
-    'Fan project': ['Dự án của fan', 'Fan project', 'ファン企画'],
-    Festival: ['Lễ hội', 'Festival', 'フェスティバル'],
+    'Fan screening': ['Fan screening', 'Fan screening', 'ファン向け上映会'],
+    'Fan meeting': ['Fan meeting', 'Fan meeting', 'オフ会'],
+    'Fan project': ['Fan project', 'Fan project', 'ファン企画'],
+    Festival: ['Festival', 'Festival', 'フェス'],
     'Hà Nội & TP.HCM': ['Hà Nội & TP.HCM', 'Hanoi & Ho Chi Minh City', 'ハノイ・ホーチミン市'],
     'Hà Nội': ['Hà Nội', 'Hanoi', 'ハノイ'],
     'TP.HCM': ['TP.HCM', 'Ho Chi Minh City', 'ホーチミン市'],
@@ -125,26 +126,26 @@ const i18n = (() => {
     'Website sự kiện': ['Website sự kiện', 'Event site', '特設サイト'],
     'Thông tin Hà Nội': ['Thông tin Hà Nội', 'Hanoi details', 'ハノイの詳細'],
     'Đồng tổ chức': ['Đồng tổ chức', 'Co-organiser', '共催団体'],
-    'Thông tin bộ quà': ['Thông tin bộ quà', 'Gift details', '来場者特典'],
+    'Thông tin bộ quà': ['Quà tặng sự kiện', 'Gift details', '来場者特典'],
     'Suất TP.HCM': ['Suất TP.HCM', 'HCMC screening', 'ホーチミン市上映会'],
     'Suất Hà Nội': ['Suất Hà Nội', 'Hanoi screening', 'ハノイ上映会'],
-    'Album Facebook': ['Album Facebook', 'Facebook album', 'Facebookアルバム'],
+    'Album Facebook': ['Facebook Album', 'Facebook album', 'Facebookアルバム'],
     'Bài đăng trên X': ['Bài đăng trên X', 'Post on X', 'Xの投稿'],
-    'Bài tổng kết': ['Bài tổng kết', 'Event recap', '開催レポート'],
+    'Bài tổng kết': ['Recap', 'Event recap', '開催レポート'],
     'Cộng đồng': ['Cộng đồng', 'Community', 'コミュニティ'],
     'Thông tin sự kiện': ['Thông tin sự kiện', 'Event details', 'イベント詳細'],
     'Bài đăng 1': ['Bài đăng 1', 'Post 1', '投稿 1'],
     'Bài đăng 2': ['Bài đăng 2', 'Post 2', '投稿 2'],
     'Album 1': ['Album 1', 'Album 1', 'アルバム 1'],
     'Album 2': ['Album 2', 'Album 2', 'アルバム 2'],
-    'Video tổng kết': ['Video tổng kết', 'Recap video', 'ダイジェスト映像']
+    'Video tổng kết': ['Recap Video', 'Recap video', 'アフタームービー']
   };
 
   // Vietnamese copy stays with the source record. Translations follow the permanent event ID.
   const projects = {
     'yen-hoi-ma-nu': {
       en: ['WS&F and Madoka Magica VN Fanpage hosted two screenings of Walpurgisnacht: Rising at Lotte Cinema Gò Vấp and BHD Star Phạm Ngọc Thạch. From the invitation on a simulated phone screen to the gifts handed out at the cinema, every detail drew on the world of Madoka Magica.', 'Co-organising, print design and website'],
-      ja: ['WS&FとMadoka Magica VN Fanpageは、ロッテシネマ・ゴーバップとBHD Star ファムゴックタックで『ワルプルギスの廻天』の上映会を開催しました。スマートフォンの画面を模した招待状から当日の来場者特典まで、『魔法少女まどか☆マギカ』の世界観を取り入れました。', '共催、印刷物とウェブサイトの制作']
+      ja: ['WS&FとMadoka Magica VN Fanpageは、ロッテシネマ・ゴーバップとBHD Star ファムゴックタックで『ワルプルギスの廻天』の上映会を開催しました。スマートフォンの画面を模した招待状から当日の来場者特典まで、『魔法少女まどか☆マギカ』の世界観を取り入れました。', '共同開催・配布物のデザイン・ウェブサイト制作']
     },
     'its-mygo-part-2': {
       en: ['BanG Dream! fans gathered at Lotte Cinema Gò Vấp and Lotte Cinema West Lake for the second part of It’s MyGO!!!!! WS&F worked with Stellar Steps so fans could reserve their gifts in advance and pick them up at the cinema.', 'Co-organising and gift reservations'],
@@ -156,7 +157,7 @@ const i18n = (() => {
     },
     'ollie-shiori': {
       en: ['Fans raised funds and made printed artwork for Color Fiesta 16 · Bản Sắc to welcome Kureiji Ollie and Shiori Novella on their first visit to Vietnam.', 'Fundraising and running the fan project'],
-      ja: ['Color Fiesta 16 · Bản Sắcで、初めてベトナムを訪れるクレイジー・オリーとシオリ・ノヴェラを迎えるため、ファンが資金を募り、歓迎のための印刷物を制作しました。', '資金募集とファン企画の運営']
+      ja: ['Color Fiesta 16 · Bản Sắcで、初めてベトナムを訪れるクレイジー・オリーとシオリ・ノヴェラを迎えるため、ファンが資金を募り、歓迎の気持ちを込めた配布物を制作しました。', '資金募集とファン企画の運営']
     },
     'drivin-into-dreams': {
       en: ['More than 190 Hololive fans spent the day at Biblio Book Cafe in Hanoi. The programme ran from morning to evening, with activities organised by members of the community.', 'Event production and ticketing'],
@@ -227,7 +228,10 @@ const i18n = (() => {
     for (const el of root.querySelectorAll('[data-i18n]')) {
       const key = el.getAttribute('data-i18n');
       const [label, accent] = t(key).split('|');
-      if (['about','works','network','partners','contact','aboutHeading','networkHeading','partnersHeading','credit','videos'].includes(key)) {
+      if (['works','network','partners','networkHeading','partnersHeading'].includes(key)) {
+        el.lang = 'en';
+      } else if (['about','contact','aboutHeading','credit','videos','videoAbout','guestMC',
+        'Motion Graphics','MusicVideos//MVs','Graphics Design','Debut//Trailer'].includes(key)) {
         el.lang = locale === 'vi' ? 'en' : locale;
       }
       if (!el.childElementCount) {

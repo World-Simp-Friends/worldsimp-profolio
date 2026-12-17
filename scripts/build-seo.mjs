@@ -215,7 +215,7 @@ function detail(work, index) {
   </svg>
   <header class="dialog-head">
     <a href="${homePath()}" aria-label="${esc(t('home'))}"><img src="/assets/imgs/logo-mobile.webp" alt="${esc(brand)}" width="52" height="52"></a>
-    <a href="${homePath()}#works" class="work-number">${t('works')}<span>${String(index+1).padStart(2,'0')}</span><small>/ ${events.length}</small></a>
+    <a href="${homePath()}#works" class="work-number" lang="en">${t('works')}<span>${String(index+1).padStart(2,'0')}</span><small>/ ${events.length}</small></a>
     <nav aria-label="${t('language')}">${langs}</nav>
   </header>
   <main class="story">

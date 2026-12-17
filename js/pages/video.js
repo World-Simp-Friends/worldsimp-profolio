@@ -85,7 +85,7 @@ export default async function renderVideo(slug) {
                     </div>
 
                     <div class="page__desc">
-                        <h2 class="page__desc__title" data-i18n="about">ABOUT</h2>
+                        <h2 class="page__desc__title" data-i18n="videoAbout">ABOUT</h2>
                         <div class="page__desc__html">
                         ${
                             video.descAbout ? video.descAbout
