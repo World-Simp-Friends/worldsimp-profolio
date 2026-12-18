@@ -38,24 +38,24 @@ const i18n = (() => {
     networkHeading: ['Our |network', 'Our |network', 'NETWORK'],
     partnersHeading: ['Our |partners', 'Our |partners', 'PARTNERS'],
     intro: [
-      'World Simp & Friends là đội ngũ tổ chức sự kiện chuyên nghiệp tại Việt Nam, tập hợp của những con người có niềm đam mê mãnh liệt với văn hóa Nhật Bản.',
-      'World Simp & Friends is a team of event professionals based in Vietnam. We share a deep passion for Japanese culture.',
-      'World Simp & Friendsは、ベトナムを拠点にイベントの企画・運営を専門とするチームです。メンバーに共通するのは、日本文化への熱い思いです。'
+      'World Simp & Friends tổ chức sự kiện cho cộng đồng yêu văn\u00a0hóa Nhật\u00a0Bản tại Việt\u00a0Nam.',
+      'World Simp & Friends runs events in Vietnam for fans of Japanese culture.',
+      'World Simp & Friendsは、日本文化が好きな人たちが集まるイベントをベトナムで企画・運営しています。'
     ],
     approach: [
-      'WS&F có trách nhiệm đứng ra tổ chức hoặc hỗ trợ các bạn tổ chức các sự kiện offline hoặc các buổi fan screening. Mỗi cộng đồng đều có bản sắc riêng của mình, và chúng mình sẽ dựa vào những chất liệu rất riêng đó để tinh chỉnh và hoàn thiện cho từng chương trình.',
-      'WS&F organises meetups and fan screenings. If you’re planning one, we can help you run it. Every community has its own identity. We draw on what makes yours unique to shape each event, down to the smallest detail.',
-      'WS&Fは、オフ会やファン向け上映会を主催するほか、皆さんが主催するイベントの企画・運営もお手伝いしています。それぞれのコミュニティならではの魅力が伝わるよう、プログラムを細部まで練り上げます。'
+      'Khi làm một buổi offline hay fan screening, chúng mình cùng các nhóm fan chọn những chi tiết trong tác phẩm để đưa vào lời mời, ấn phẩm và quà tặng.',
+      'For meetups and fan screenings, we work with fans to bring details from their favourite stories into the invitations, prints and giveaways.',
+      'オフ会やファン向け上映会では、作品のどんなモチーフを招待状や配布物、来場者特典に取り入れるか、ファンの皆さんと一緒に考えます。'
     ],
     community: [
-      'Chúng mình tin rằng ranh giới giữa người tổ chức và người tham dự không nhất thiết phải tồn tại. Mỗi người hâm mộ đến với sự kiện hôm nay có thể trở thành cộng tác viên, MC, hay thậm chí là người đứng ra tổ chức một chương trình tiếp theo. WS&F tin rằng, một cộng đồng thực sự không chỉ được tạo nên bởi những người tham gia, mà còn bởi những người cùng chung tay xây dựng nó.',
-      'We believe there’s no need to draw a line between organisers and attendees. A fan in the audience today might join the crew, take the stage as MC or even organise the next event. To us, a community grows through the people who show up and those who work together to build it.',
-      '私たちは、主催する側と参加する側の間に線を引く必要はないと考えています。今日、ファンとして足を運んだ人が、次のイベントではスタッフやMCを務めたり、自ら主催したりするかもしれません。イベントに集う人と、力を合わせてその場をつくる人がいてこそ、コミュニティは育つと信じています。'
+      'Người cầm mic hôm nay có thể là người ngồi cạnh bạn ở buổi offline lần trước. Nếu bạn muốn tự tổ\u00a0chức một buổi gặp\u00a0mặt, chúng mình có thể cùng bạn lên chương trình, tìm địa điểm và lo hậu cần.',
+      'The person holding the mic today might have sat next to you at the last meetup. If you’d like to host one yourself, we can help you plan the programme, find a venue and handle logistics.',
+      '今日マイクを握っているのは、前回のオフ会で隣に座っていた人かもしれません。自分でもオフ会を開いてみたいと思ったら、私たちが企画や会場探し、当日の運営をお手伝いします。'
     ],
     future: [
-      'Bên cạnh các dự án cộng đồng, WS&F cũng hướng tới việc hợp tác với các nhà sáng tạo trẻ để phát triển những nhân vật và câu chuyện của riêng mình.',
-      'Alongside our community projects, we aim to work with young creators to create original characters and tell stories of our own.',
-      'コミュニティでの活動と並行して、若手クリエイターとともに、私たち独自のキャラクターや物語を生み出すことも目指しています。'
+      'WS&F cũng muốn hợp tác với các nhà\u00a0sáng\u00a0tạo\u00a0trẻ để phát triển những nhân\u00a0vật và câu chuyện của riêng mình.',
+      'We’d also like to work with young creators to develop original characters and tell stories of our own.',
+      'これからは若手クリエイターと一緒に、オリジナルのキャラクターや物語も生み出していきたいと考えています。'
     ],
     explore: ['Xem sự kiện', 'Explore our work', '活動実績を見る'],
     lobby: ['Bảng chào Yến Hội Ma Nữ ở sảnh rạp', 'Welcome sign for Yến Hội Ma Nữ in the cinema lobby', '映画館のロビーに設置した「Yến Hội Ma Nữ」のウェルカムボード'],
