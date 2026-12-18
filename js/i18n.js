@@ -18,9 +18,9 @@ const i18n = (() => {
   // Columns follow the order of the language picker. A | marks the italic part of a heading.
   const strings = {
     description: [
-      'Đội ngũ tổ chức sự kiện cho cộng đồng fan anime và VTuber tại Việt Nam. Khám phá các buổi offline, fan screening và dự án của WS&F.',
-      'Meet the team behind anime and VTuber fan events in Vietnam. Explore our meetups, fan screenings and community projects.',
-      'ベトナムを拠点に、アニメやVTuberのファンに向けたイベントを企画・運営するWS&F。オフ会や上映会、コミュニティでの活動をご紹介します。'
+      'Đội ngũ tổ chức sự kiện cho cộng đồng yêu văn hóa Nhật Bản tại Việt Nam. Khám phá các buổi offline, fan screening và dự án của WS&F.',
+      'Meet the team organising events for fans of Japanese culture in Vietnam. Explore our meetups, fan screenings and community projects.',
+      'ベトナムを拠点に、日本文化が好きな人に向けたイベントを企画・運営するWS&F。オフ会や上映会、コミュニティでの活動をご紹介します。'
     ],
     home: ['World Simp & Friends, trang chủ', 'World Simp & Friends home', 'World Simp & Friends ホーム'],
     menu: ['Menu', 'Menu', 'メニュー'],
@@ -38,9 +38,9 @@ const i18n = (() => {
     networkHeading: ['Our |network', 'Our |network', 'NETWORK'],
     partnersHeading: ['Our |partners', 'Our |partners', 'PARTNERS'],
     intro: [
-      'World Simp & Friends là đội ngũ tổ chức sự kiện chuyên nghiệp tại Việt Nam, tập hợp của những con người có niềm đam mê mãnh liệt với văn hoá anime và VTuber.',
-      'World Simp & Friends is a team of event professionals based in Vietnam. We share a deep passion for anime and VTuber culture.',
-      'World Simp & Friendsは、ベトナムを拠点にイベントの企画・運営を専門とするチームです。メンバーに共通するのは、アニメやVTuber文化への熱い思いです。'
+      'World Simp & Friends là đội ngũ tổ chức sự kiện chuyên nghiệp tại Việt Nam, tập hợp của những con người có niềm đam mê mãnh liệt với văn hóa Nhật Bản.',
+      'World Simp & Friends is a team of event professionals based in Vietnam. We share a deep passion for Japanese culture.',
+      'World Simp & Friendsは、ベトナムを拠点にイベントの企画・運営を専門とするチームです。メンバーに共通するのは、日本文化への熱い思いです。'
     ],
     approach: [
       'WS&F có trách nhiệm đứng ra tổ chức hoặc hỗ trợ các bạn tổ chức các sự kiện offline hoặc các buổi fan screening. Mỗi cộng đồng đều có bản sắc riêng của mình, và chúng mình sẽ dựa vào những chất liệu rất riêng đó để tinh chỉnh và hoàn thiện cho từng chương trình.',
@@ -53,9 +53,9 @@ const i18n = (() => {
       '私たちは、主催する側と参加する側の間に線を引く必要はないと考えています。今日、ファンとして足を運んだ人が、次のイベントではスタッフやMCを務めたり、自ら主催したりするかもしれません。イベントに集う人と、力を合わせてその場をつくる人がいてこそ、コミュニティは育つと信じています。'
     ],
     future: [
-      'Bên cạnh các dự án cộng đồng, WS&F cũng hướng tới việc hợp tác với các tác giả và họa sĩ Việt Nam để phát triển những nhân vật và câu chuyện của riêng mình.',
-      'Alongside our community projects, we aim to work with Vietnamese writers and artists to create original characters and tell stories of our own.',
-      'コミュニティでの活動と並行して、ベトナムの作家やイラストレーターとともに、私たち独自のキャラクターや物語を生み出すことも目指しています。'
+      'Bên cạnh các dự án cộng đồng, WS&F cũng hướng tới việc hợp tác với các nhà sáng tạo trẻ để phát triển những nhân vật và câu chuyện của riêng mình.',
+      'Alongside our community projects, we aim to work with young creators to create original characters and tell stories of our own.',
+      'コミュニティでの活動と並行して、若手クリエイターとともに、私たち独自のキャラクターや物語を生み出すことも目指しています。'
     ],
     explore: ['Xem sự kiện', 'Explore our work', '活動実績を見る'],
     lobby: ['Bảng chào Yến Hội Ma Nữ ở sảnh rạp', 'Welcome sign for Yến Hội Ma Nữ in the cinema lobby', '映画館のロビーに設置した「Yến Hội Ma Nữ」のウェルカムボード'],
