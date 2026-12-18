@@ -172,7 +172,6 @@ h2 em {
   font:510 clamp(1.35rem,1.8vw,2rem)/1.31 var(--title);
   color:var(--ink);letter-spacing:-.026em;margin-bottom:1em
 }
-.about-copy .textlink {margin-top:1.35em}
 .about-frame {display:grid;grid-template-columns:10% 29% 3% 58%;grid-template-rows:auto auto;align-items:start}
 .wide-shot {object-position:80% center;grid-area:1 / 2 / 2 / 5;aspect-ratio:1.35;object-fit:cover}
 .close-up {
@@ -446,7 +445,6 @@ footer a:hover {color:var(--sky)}
  .about {display:flex;flex-direction:column;gap:clamp(24px,7vw,36px)}
  .about h2 {margin-bottom:0;font-size:clamp(60px,15vw,88px)}
  .about-copy [data-i18n="intro"] {font-size:clamp(1.35rem,5.7vw,1.65rem)}
- .about-copy .textlink {margin-top:1em}
  .about-frame {grid-template-columns:10% 28% 5% 57%}
  .wide-shot {aspect-ratio:1.4}
  .about-frame figcaption {font-size:clamp(18px,5.3vw,24px)}

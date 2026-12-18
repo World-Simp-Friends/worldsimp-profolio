@@ -209,7 +209,7 @@ function setupNavigation() {
   // Any new input interrupts a section jump, including a single wheel notch.
   let jump;
   document.addEventListener('click', e => {
-    const link = e.target.closest('#navigation a, .brand, .continue, .about-copy .textlink, .up');
+    const link = e.target.closest('#navigation a, .brand, .continue, .up');
     if (!link || motion.matches || e.defaultPrevented || e.button !== 0 ||
         e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const target = document.getElementById(link.hash.slice(1));

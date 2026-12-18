@@ -57,7 +57,6 @@ const i18n = (() => {
       'Our mission at WS&F goes beyond events. We want to work with young creators to develop original characters and bring our own stories to life.',
       'WS&Fには、イベントの企画・運営のほかに、もう一つの使命があります。若手クリエイターと一緒に、オリジナルのキャラクターを生み出し、自分たちの物語を描くことです。'
     ],
-    explore: ['Xem sự kiện', 'Explore our work', '活動実績を見る'],
     lobby: ['Bảng chào Yến Hội Ma Nữ ở sảnh rạp', 'Welcome sign for Yến Hội Ma Nữ in the cinema lobby', '映画館のロビーに設置した「Yến Hội Ma Nữ」のウェルカムボード'],
     portrait: ['Ami Nori cosplay Madoka ở sảnh rạp', 'Ami Nori cosplaying Madoka in the cinema lobby', '映画館のロビーでまどかのコスプレをしたAmi Nori'],
     guestMC: ['Guest MC', 'Guest MC', 'ゲストMC'],
