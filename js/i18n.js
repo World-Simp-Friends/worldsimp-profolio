@@ -18,9 +18,9 @@ const i18n = (() => {
   // Columns follow the order of the language picker. A | marks the italic part of a heading.
   const strings = {
     description: [
-      'Tập thể sáng tạo tại Việt Nam. Khám phá các buổi fan screening, dự án cộng đồng, ấn phẩm và các đối tác cùng WS&F.',
-      'Meet the creative collective behind fan screenings, community projects and printed artwork in Vietnam, and get to know our partners.',
-      'ベトナムのクリエイティブチーム、WS&F。ファン向け上映会やコミュニティ企画、これまでの制作物やパートナーをご紹介します。'
+      'Đội ngũ tổ chức sự kiện cho cộng đồng fan anime và VTuber tại Việt Nam. Khám phá các buổi offline, fan screening và dự án của WS&F.',
+      'Meet the team behind anime and VTuber fan events in Vietnam. Explore our meetups, fan screenings and community projects.',
+      'ベトナムを拠点に、アニメやVTuberのファンに向けたイベントを企画・運営するWS&F。オフ会や上映会、コミュニティでの活動をご紹介します。'
     ],
     home: ['World Simp & Friends, trang chủ', 'World Simp & Friends home', 'World Simp & Friends ホーム'],
     menu: ['Menu', 'Menu', 'メニュー'],
@@ -38,24 +38,24 @@ const i18n = (() => {
     networkHeading: ['Our |network', 'Our |network', 'NETWORK'],
     partnersHeading: ['Our |partners', 'Our |partners', 'PARTNERS'],
     intro: [
-      'World Simp & Friends là một tập thể sáng tạo tại Việt Nam, hình thành từ cộng đồng fan anime và VTuber.',
-      'World Simp & Friends is a creative collective that grew out of Vietnam’s anime and VTuber fan communities.',
-      'World Simp & Friendsは、ベトナムのアニメ・VTuberファンのコミュニティから生まれたクリエイティブチームです。'
+      'World Simp & Friends là đội ngũ tổ chức sự kiện chuyên nghiệp tại Việt Nam, tập hợp của những con người có niềm đam mê mãnh liệt với văn hoá anime và VTuber.',
+      'World Simp & Friends is a team of event professionals based in Vietnam. We share a deep passion for anime and VTuber culture.',
+      'World Simp & Friendsは、ベトナムを拠点にイベントの企画・運営を専門とするチームです。メンバーに共通するのは、アニメやVTuber文化への熱い思いです。'
     ],
     approach: [
-      'Tụi mình cùng các nhóm fan tổ chức các buổi offline và fan screening. Mỗi cộng đồng có gu thẩm mỹ, cách nói chuyện và những câu đùa riêng. Đó là chất liệu để tụi mình viết kịch bản, thiết kế không gian và làm ấn phẩm cho từng chương trình.',
-      'We work with fan groups to put on meetups and private screenings. Each community has its own taste, vocabulary and inside jokes. Those details shape everything from the script and the venue layout to the artwork fans take home.',
-      'ファングループと一緒に、オフ会や貸切上映会を企画しています。好きなデザインも、言葉づかいも、仲間内で通じるネタも、コミュニティごとに違います。そんな一つひとつを、当日の台本や会場づくり、配布物のデザインに取り入れています。'
+      'WS&F có trách nhiệm đứng ra tổ chức hoặc hỗ trợ các bạn tổ chức các sự kiện offline hoặc các buổi fan screening. Mỗi cộng đồng đều có bản sắc riêng của mình, và chúng mình sẽ dựa vào những chất liệu rất riêng đó để tinh chỉnh và hoàn thiện cho từng chương trình.',
+      'WS&F organises meetups and fan screenings. If you’re planning one, we can help you run it. Every community has its own identity. We draw on what makes yours unique to shape each event, down to the smallest detail.',
+      'WS&Fは、オフ会やファン向け上映会を主催するほか、皆さんが主催するイベントの企画・運営もお手伝いしています。それぞれのコミュニティならではの魅力が伝わるよう、プログラムを細部まで練り上げます。'
     ],
     community: [
-      'Tụi mình muốn mở rộng cơ hội để fan cùng làm sự kiện. Một người đến dự buổi offline lần này có thể là người vẽ poster, dẫn chương trình hay đứng ra tổ chức buổi tiếp theo.',
-      'We want more fans to have a hand in making these events. Someone who comes to a meetup today might illustrate the poster, take the mic or organise the next one.',
-      'イベントをつくる側にも、もっと多くのファンに参加してほしいと考えています。今回のオフ会に遊びに来た人が、次はポスターを描いたり、司会をしたり、主催者になったり。そんな機会を増やしていきます。'
+      'Chúng mình tin rằng ranh giới giữa người tổ chức và người tham dự không nhất thiết phải tồn tại. Mỗi người hâm mộ đến với sự kiện hôm nay có thể trở thành cộng tác viên, MC, hay thậm chí là người đứng ra tổ chức một chương trình tiếp theo. WS&F tin rằng, một cộng đồng thực sự không chỉ được tạo nên bởi những người tham gia, mà còn bởi những người cùng chung tay xây dựng nó.',
+      'We believe there’s no need to draw a line between organisers and attendees. A fan in the audience today might join the crew, take the stage as MC or even organise the next event. To us, a community grows through the people who show up and those who work together to build it.',
+      '私たちは、主催する側と参加する側の間に線を引く必要はないと考えています。今日、ファンとして足を運んだ人が、次のイベントではスタッフやMCを務めたり、自ら主催したりするかもしれません。イベントに集う人と、力を合わせてその場をつくる人がいてこそ、コミュニティは育つと信じています。'
     ],
     future: [
-      'Bên cạnh các dự án cộng đồng, hướng đi lâu dài của WS&F là hợp tác với các tác giả và họa sĩ Việt Nam để phát triển những nhân vật và câu chuyện của riêng nhóm.',
-      'Alongside our community projects, we plan to work with Vietnamese writers and artists to develop original characters and stories of our own.',
-      'コミュニティでの活動と並行して、これからはベトナムの作家やイラストレーターと一緒に、私たち自身のキャラクターや物語も生み出していきたいと思っています。'
+      'Bên cạnh các dự án cộng đồng, WS&F cũng hướng tới việc hợp tác với các tác giả và họa sĩ Việt Nam để phát triển những nhân vật và câu chuyện của riêng mình.',
+      'Alongside our community projects, we aim to work with Vietnamese writers and artists to create original characters and tell stories of our own.',
+      'コミュニティでの活動と並行して、ベトナムの作家やイラストレーターとともに、私たち独自のキャラクターや物語を生み出すことも目指しています。'
     ],
     explore: ['Xem sự kiện', 'Explore our work', '活動実績を見る'],
     lobby: ['Bảng chào Yến Hội Ma Nữ ở sảnh rạp', 'Welcome sign for Yến Hội Ma Nữ in the cinema lobby', '映画館のロビーに設置した「Yến Hội Ma Nữ」のウェルカムボード'],
