@@ -338,10 +338,14 @@ h2 em {
   }
 }
 .communities img,.partners img {
-  grid-row:1 / 3;width:clamp(60px,5.35vw,104px);aspect-ratio:1;
+  --mark-size:clamp(60px,5.35vw,104px);
+  grid-row:1 / 3;width:var(--mark-size);aspect-ratio:1;
   object-fit:cover;border-radius:50%;background:white;transition:transform .35s
 }
-.communities .stella-icon {object-fit:contain;padding:clamp(6px,.65vw,12px)}
+.communities .stella-icon {
+  object-fit:contain;border-radius:0;background:transparent;
+  padding:calc(var(--mark-size) * .15)
+}
 .communities h3,.partner-name {
   align-self:end;margin:0;font:635 clamp(20px,1.9vw,36px)/1.2 var(--title);
   letter-spacing:-.038em;transition:color .2s;text-wrap:balance
@@ -476,7 +480,7 @@ footer a:hover {color:var(--sky)}
  .communities article {column-gap:12px}
 }
 @media(max-width:365px) {
- .communities img {width:48px}
+ .communities img {--mark-size:48px}
  .communities h3 {font-size:18px}
  .communities article {column-gap:10px}
  .socials {--pad:6px}
